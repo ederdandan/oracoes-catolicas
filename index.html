@@ -150,7 +150,7 @@
       <h1>Orações Católicas</h1>
       <p>Para rezar em casa, na igreja e no caminho</p>
     </div>
-    <span class="version">v1.1.2</span>
+    <span class="version">v1.2.0</span>
   </div>
 </header>
 
@@ -260,11 +260,18 @@
       </div>
     </div>
     <div class="settings-row">
-      <div><b>Lembrete do Angelus</b><small>avisa às 6h, 12h e 18h com o app aberto ou instalado</small></div>
+      <div><b>Lembrete do Angelus</b><small>aviso no aparelho mesmo com o app fechado (no Tempo Pascal vira Regina Caeli)</small></div>
       <div class="seg" id="angelusSeg">
         <button data-angelus="on">Ligado</button><button data-angelus="off">Desligado</button><button id="angelusTest">Testar</button>
       </div>
     </div>
+    <div class="settings-row"><div><b>Angelus da manhã</b><small>horário padrão 06:00 — troque se quiser</small></div>
+      <div class="seg"><button data-angelus-tipo="angelus-manha">Ligado</button><input type="time" id="hora-angelus-manha" value="06:00" aria-label="Horário do Angelus da manhã"></div></div>
+    <div class="settings-row"><div><b>Angelus do meio-dia</b><small>horário padrão 12:00 — troque se quiser</small></div>
+      <div class="seg"><button data-angelus-tipo="angelus-meio-dia">Ligado</button><input type="time" id="hora-angelus-meio-dia" value="12:00" aria-label="Horário do Angelus do meio-dia"></div></div>
+    <div class="settings-row"><div><b>Angelus da noite</b><small>horário padrão 18:00 — troque se quiser</small></div>
+      <div class="seg"><button data-angelus-tipo="angelus-noite">Ligado</button><input type="time" id="hora-angelus-noite" value="18:00" aria-label="Horário do Angelus da noite"></div></div>
+    <div class="settings-row"><div><small id="angelusStatus">Lembrete desligado.</small></div></div>
 
     <div class="settings-group">Meus dados neste aparelho</div>
     <div class="settings-row">
@@ -506,6 +513,10 @@ let fontType=localStorage.getItem("ovc-ft")||"serif";
 let wakePref=localStorage.getItem("ovc-wake")||"on";
 let vibPref=localStorage.getItem("ovc-vib")||"on";
 let angelusPref=localStorage.getItem("ovc-angelus")||"off";
+const ANGELUS_TIPOS={"angelus-manha":{rotulo:"Angelus da manhã",hora:"06:00"},"angelus-meio-dia":{rotulo:"Angelus do meio-dia",hora:"12:00"},"angelus-noite":{rotulo:"Angelus da noite",hora:"18:00"}};
+let angelusPrefs=(()=>{try{return JSON.parse(localStorage.getItem("ovc-angelus-prefs"))||{}}catch(e){return{}}})();
+for(const t in ANGELUS_TIPOS){angelusPrefs[t]={ativo:angelusPrefs[t]?.ativo!==false,hora:/^([01]\d|2[0-3]):[0-5]\d$/.test(angelusPrefs[t]?.hora||"")?angelusPrefs[t].hora:ANGELUS_TIPOS[t].hora}}
+function salvarAngelusPrefs(){localStorage.setItem("ovc-angelus-prefs",JSON.stringify(angelusPrefs))}
 let wakeLock=null;
 async function applyWake(){
   try{
@@ -540,6 +551,7 @@ function applyPrefs(){
   document.querySelectorAll("#wakeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.wake===wakePref));
   document.querySelectorAll("#vibSeg button").forEach(b=>b.classList.toggle("active",b.dataset.vib===vibPref));
   document.querySelectorAll("#angelusSeg button[data-angelus]").forEach(b=>b.classList.toggle("active",b.dataset.angelus===angelusPref));
+  document.querySelectorAll("[data-angelus-tipo]").forEach(b=>{const t=b.dataset.angelusTipo;b.textContent=angelusPrefs[t].ativo?"Ligado":"Desligado";b.classList.toggle("active",angelusPrefs[t].ativo);const inp=document.getElementById("hora-"+t);if(inp)inp.value=angelusPrefs[t].hora});
   const ds=$("#dataSummary");if(ds)ds.textContent=favs.size+" favorita(s) · "+recents.length+" recente(s), só neste aparelho";
   localStorage.setItem("ovc-ft",fontType);localStorage.setItem("ovc-wake",wakePref);localStorage.setItem("ovc-lit",litPref);
   localStorage.setItem("ovc-vib",vibPref);localStorage.setItem("ovc-angelus",angelusPref);
@@ -723,16 +735,48 @@ document.querySelectorAll("nav.bottom button").forEach(b=>b.onclick=()=>{
 $("#themeSelect").onchange=e=>{theme=e.target.value;applyPrefs();toast("Tema aplicado")};
 $("#fontRange").addEventListener("input",e=>{font=e.target.value;applyPrefs()});
 $("#fontRange").addEventListener("change",()=>toast("Letra da oração em "+font+"px"));
-$("#aboutText").textContent="Orações Católicas v1.1.2 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
+$("#aboutText").textContent="Orações Católicas v1.2.0 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
 $("#litSelect").onchange=e=>{litPref=e.target.value;applyPrefs();toast("Cor litúrgica aplicada")};
 $("#fontTypeSelect").onchange=e=>{fontType=e.target.value;applyPrefs();toast("Tipo de letra aplicado")};
 document.querySelectorAll("#wakeSeg button").forEach(b=>b.onclick=()=>{wakePref=b.dataset.wake;applyPrefs();applyWake();toast(wakePref==="on"?"Tela acesa ao rezar":"Tela acesa desligada")});
 $("#momentTerco").onclick=tercoGuiado;
-$("#angelusTest").onclick=async()=>{
-  if(!("Notification" in window)){toast("Este aparelho não suporta avisos aqui");return}
+
+// ===== Lembrete do Angelus: push de verdade via Central de Avisos (Cloudflare) =====
+const AVISOS_URL="https://central-avisos.catequeseemcancao.workers.dev/oracoes";
+function avisosToken(){let t=localStorage.getItem("ovc-avisos-token");if(!t||t.length<32){t=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,""):"")+Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");localStorage.setItem("ovc-avisos-token",t)}return t}
+async function avisosChamar(acao,dados={}){const r=await fetch(AVISOS_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao,token:avisosToken(),...dados})});const c=await r.json().catch(()=>({}));if(!r.ok)throw new Error(c.erro||("Servidor respondeu "+r.status));return c}
+function vapidBytes(s){const b=s.replace(/-/g,"+").replace(/_/g,"/");const raw=atob(b+"=".repeat((4-b.length%4)%4));return Uint8Array.from(raw,c=>c.charCodeAt(0))}
+async function avisosAssinar(){const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub){const r=await fetch(AVISOS_URL+"?acao=vapid");const{publicKey}=await r.json();sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:vapidBytes(publicKey)})}return sub}
+const avisosFuso=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Sao_Paulo";
+async function angelusSincronizar(acao="atualizar"){const sub=await avisosAssinar();await avisosChamar(acao,{inscricao:sub.toJSON(),fuso:avisosFuso(),prefs:{tipos:angelusPrefs,naoAvisarSeAbriu:false}})}
+function angelusStatus(txt){const el=$("#angelusStatus");if(el)el.textContent=txt}
+async function angelusConferir(){
+  if(angelusPref!=="on"){angelusStatus("Lembrete desligado.");return}
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)){angelusStatus("Este navegador não suporta avisos. Use o app instalado ou o Chrome.");return}
+  if(Notification.permission!=="granted"){angelusStatus("⚠ Permissão de notificação não concedida neste aparelho.");return}
+  try{
+    const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();
+    if(!sub){angelusStatus("⚠ Este aparelho não está inscrito. Desligue e ligue de novo.");return}
+    const st=await avisosChamar("status",{endpoint:sub.endpoint});
+    angelusStatus(st.inscrito?"✓ Inscrito neste aparelho: os avisos chegam nos horários acima, mesmo com o app fechado.":"⚠ Inscrição não encontrada no servidor. Desligue e ligue de novo.");
+  }catch(e){angelusStatus("Não consegui conferir a inscrição agora (sem rede?).")}
+}
+async function angelusLigar(){
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))throw new Error("Este navegador não suporta avisos. Use o app instalado ou o Chrome.");
   const perm=await Notification.requestPermission();
-  if(perm==="granted"){new Notification("Angelus 🔔",{body:"O Anjo do Senhor anunciou a Maria. Toque para rezar."});toast("Aviso de teste enviado")}
-  else toast("Permissão de aviso não concedida");
+  if(perm!=="granted")throw new Error("Permissão negada. Libere as notificações nos ajustes do aparelho.");
+  await angelusSincronizar("inscrever");
+}
+async function angelusDesligar(){
+  try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();await avisosChamar("desativar",{endpoint:sub?.endpoint});await sub?.unsubscribe()}catch(e){}
+}
+
+$("#angelusTest").onclick=async()=>{
+  if(angelusPref!=="on"){toast("Ligue o lembrete do Angelus primeiro");return}
+  try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();
+    if(!sub){toast("Este aparelho ainda não está inscrito. Desligue e ligue de novo.");return}
+    await avisosChamar("teste",{endpoint:sub.endpoint,tipo:"angelus-meio-dia"});toast("Teste enviado: deve chegar em instantes 🔔");
+  }catch(e){toast(e.message||"Não foi possível enviar o teste")}
 };
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});
@@ -748,21 +792,29 @@ $("#updateBtn").onclick=async()=>{
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 document.querySelectorAll("#vibSeg button").forEach(b=>b.onclick=()=>{vibPref=b.dataset.vib;applyPrefs();toast(vibPref==="on"?"Vibração ligada":"Vibração desligada")});
 document.querySelectorAll("#angelusSeg button[data-angelus]").forEach(b=>b.onclick=async()=>{
-  angelusPref=b.dataset.angelus;
-  if(angelusPref==="on"&&"Notification" in window&&Notification.permission==="default")await Notification.requestPermission();
-  applyPrefs();toast(angelusPref==="on"?"Lembrete do Angelus ligado: 6h, 12h e 18h":"Lembrete do Angelus desligado");
+  const quer=b.dataset.angelus;
+  try{
+    if(quer==="on"){await angelusLigar();angelusPref="on";toast("Lembrete do Angelus ligado 🔔")}
+    else{await angelusDesligar();angelusPref="off";toast("Lembrete do Angelus desligado")}
+  }catch(e){toast(e.message||"Não foi possível concluir")}
+  applyPrefs();angelusConferir();
 });
-setInterval(()=>{
-  if(angelusPref!=="on"||!("Notification" in window)||Notification.permission!=="granted")return;
-  const n=new Date();
-  if([6,12,18].includes(n.getHours())&&n.getMinutes()===0&&localStorage.getItem("ovc-angelus-last")!==n.toDateString()+n.getHours()){
-    localStorage.setItem("ovc-angelus-last",n.toDateString()+n.getHours());
-    new Notification("Angelus 🔔",{body:"O Anjo do Senhor anunciou a Maria. Toque para rezar.",icon:"icons/icon-192.png"});
-  }
-},30000);
+document.querySelectorAll("[data-angelus-tipo]").forEach(b=>b.onclick=async()=>{
+  const t=b.dataset.angelusTipo;angelusPrefs[t].ativo=!angelusPrefs[t].ativo;salvarAngelusPrefs();applyPrefs();
+  toast(ANGELUS_TIPOS[t].rotulo+(angelusPrefs[t].ativo?" ligado às "+angelusPrefs[t].hora:" desligado"));
+  if(angelusPref==="on"){try{await angelusSincronizar()}catch(e){toast("Horário salvo; sincroniza ao abrir o app com internet")}}
+});
+for(const t in ANGELUS_TIPOS){const inp=document.getElementById("hora-"+t);if(inp)inp.onchange=async()=>{if(!inp.value)return;angelusPrefs[t].hora=inp.value;salvarAngelusPrefs();applyPrefs();toast(ANGELUS_TIPOS[t].rotulo+" às "+inp.value);if(angelusPref==="on"){try{await angelusSincronizar()}catch(e){toast("Horário salvo; sincroniza ao abrir o app com internet")}}}}
+// Auto-cura ao abrir: ligado + permissão, mas inscrição sumiu → reinscreve.
+(async()=>{if(angelusPref!=="on"||!("serviceWorker" in navigator)||!("PushManager" in window)||Notification.permission!=="granted")return;
+  try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();
+    if(!sub)await angelusSincronizar("inscrever");else await angelusSincronizar("atualizar");
+  }catch(e){}
+  angelusConferir();
+})();
 $("#clearRecents").onclick=()=>{recents=[];localStorage.setItem("ovc-recents","[]");renderRecents();applyPrefs();toast("Recentes limpos")};
 $("#resetPrefs").onclick=()=>{
-  theme="livro";font="19";fontType="serif";wakePref="on";vibPref="on";litPref="auto";angelusPref="off";
+  theme="livro";font="19";fontType="serif";wakePref="on";vibPref="on";litPref="auto";if(angelusPref==="on")angelusDesligar();angelusPref="off";for(const t in ANGELUS_TIPOS)angelusPrefs[t]={ativo:true,hora:ANGELUS_TIPOS[t].hora};salvarAngelusPrefs();
   applyPrefs();toast("Padrões restaurados");
 };
 $("#shareApp").onclick=async()=>{
@@ -773,6 +825,8 @@ $("#shareApp").onclick=async()=>{
 document.querySelectorAll("[data-link]").forEach(b=>b.onclick=()=>window.open(b.dataset.link,"_blank","noopener"));
 applyPrefs();heroByHour();render();renderRecents();
 if(location.hash==="#ajustes")document.querySelector('nav.bottom button[data-view="settings"]').click();
+if(location.hash.startsWith("#oracao/")){const id=location.hash.slice(8);if(P.some(p=>p.id===id))openPrayer(id)}
+angelusConferir();
 </script>
 </body>
 </html>
