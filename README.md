@@ -13,4 +13,4 @@ Os textos são orações tradicionais da Igreja ou textos próprios do aplicativ
 indicados na fonte de cada oração. A estrutura foi inspirada no sumário do
 *Manual de Orações e da Vida Cristã para Católicos*, sem copiar o livro.
 
-Versão 1.1.0.
+Versão 1.1.1.

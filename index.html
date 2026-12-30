@@ -95,6 +95,11 @@
   .reader-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
   .progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:14px 0}
   .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--gold));transition:width .25s}
+  .settings-select{font:inherit;font-weight:700;color:var(--ink);background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:10px 14px;max-width:190px}
+  .settings-row.col{flex-direction:column;align-items:stretch}
+  .font-control{display:flex;align-items:center;gap:10px;flex:1}
+  .font-control input[type=range]{flex:1;accent-color:var(--green2);height:32px}
+  .font-value{font-weight:800;white-space:nowrap;color:var(--green2)}
   .settings-group{margin:20px 2px 10px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .settings-group:first-of-type{margin-top:4px}
   .font-preview{font-family:var(--reader-font);font-size:var(--reader);line-height:1.6;background:var(--surface);border:1px dashed var(--border);border-radius:16px;padding:14px 16px;margin-bottom:10px}
@@ -145,7 +150,7 @@
       <h1>Orações Católicas</h1>
       <p>Para rezar em casa, na igreja e no caminho</p>
     </div>
-    <span class="version">v1.1.0</span>
+    <span class="version">v1.1.1</span>
   </div>
 </header>
 
@@ -203,31 +208,43 @@
     <div class="settings-group">Aparência</div>
     <div class="settings-row">
       <div><b>Tema</b><small>livro, claro, escuro ou o do aparelho</small></div>
-      <div class="seg" id="themeSeg">
-        <button data-theme="livro">Livro</button><button data-theme="claro">Claro</button><button data-theme="escuro">Escuro</button><button data-theme="sistema">Aparelho</button>
-      </div>
+      <select class="settings-select" id="themeSelect" aria-label="Tema">
+        <option value="livro">📖 Livro</option>
+        <option value="claro">☀️ Claro</option>
+        <option value="escuro">🌙 Escuro</option>
+        <option value="sistema">📱 Do aparelho</option>
+      </select>
     </div>
     <div class="settings-row">
       <div><b>Cor do tempo litúrgico</b><small>automática pela data, ou fixa</small></div>
-      <div class="seg" id="litSeg">
-        <button data-lit="auto">Automática</button><button data-lit="verde">Verde</button><button data-lit="roxo">Roxo</button><button data-lit="branco">Branco</button><button data-lit="vermelho">Vermelho</button><button data-lit="rosa">Rosa</button>
-      </div>
+      <select class="settings-select" id="litSelect" aria-label="Cor do tempo litúrgico">
+        <option value="auto">Automática pela data</option>
+        <option value="verde">🟢 Verde · Tempo Comum</option>
+        <option value="roxo">🟣 Roxo · Advento e Quaresma</option>
+        <option value="branco">⚪ Branco · Natal e Páscoa</option>
+        <option value="vermelho">🔴 Vermelho · Paixão e mártires</option>
+        <option value="rosa">🌸 Rosa · Gaudete e Laetare</option>
+      </select>
     </div>
 
     <div class="settings-group">Leitura da oração</div>
-    <div class="settings-row">
-      <div><b>Tamanho da letra</b><small>para ler sem esforço</small></div>
-      <div class="seg" id="fontSeg">
-        <button data-font="16">A−</button><button data-font="19">A</button><button data-font="22">A+</button><button data-font="26">A++</button>
+    <div class="settings-row col">
+      <div><b>Tamanho da letra</b><small id="fontValueLabel">para ler sem esforço</small></div>
+      <div class="font-control">
+        <span aria-hidden="true" style="font-size:14px">A</span>
+        <input type="range" id="fontRange" min="15" max="30" step="1" value="19" aria-label="Tamanho da letra da oração">
+        <span aria-hidden="true" style="font-size:24px;font-weight:700">A</span>
+        <span class="font-value" id="fontValue">19px</span>
       </div>
     </div>
     <div class="settings-row">
       <div><b>Tipo de letra</b><small>serifada de livro ou simples</small></div>
-      <div class="seg" id="fontTypeSeg">
-        <button data-ft="serif">Livro</button><button data-ft="sans">Simples</button>
-      </div>
+      <select class="settings-select" id="fontTypeSelect" aria-label="Tipo de letra">
+        <option value="serif">📖 Livro (serifada)</option>
+        <option value="sans">Simples</option>
+      </select>
     </div>
-    <div class="font-preview">Pai nosso que estais nos céus, santificado seja o vosso nome…<br><small style="color:var(--muted)">Prévia de como a oração vai aparecer</small></div>
+    <div class="font-preview">Pai nosso que estais nos céus, santificado seja o vosso nome…<br><small style="color:var(--muted)" id="fontPreviewLabel">Prévia de como a oração vai aparecer</small></div>
 
     <div class="settings-group">Ao rezar</div>
     <div class="settings-row">
@@ -510,11 +527,16 @@ function applyPrefs(){
   const resolved=theme==="sistema"?(matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro"):theme;
   document.documentElement.dataset.theme=resolved;
   document.documentElement.style.setProperty("--reader",font+"px");
-  document.querySelectorAll("#themeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.theme===theme));
-  document.querySelectorAll("#fontSeg button").forEach(b=>b.classList.toggle("active",b.dataset.font===font));
+  const ts=$("#themeSelect");if(ts)ts.value=theme;
+  const ls=$("#litSelect");if(ls)ls.value=litPref;
+  const fr=$("#fontRange");if(fr)fr.value=font;
+  const fv=$("#fontValue");if(fv)fv.textContent=font+"px";
+  const fvl=$("#fontValueLabel");if(fvl)fvl.textContent="letra em "+font+"px ("+Math.round(font/19*100)+"%) — arraste para ajustar";
+  const fp=document.querySelector(".font-preview");if(fp)fp.style.fontSize=font+"px";
+  const fpl=$("#fontPreviewLabel");if(fpl)fpl.textContent="Prévia com a letra em "+font+"px — é assim que a oração vai aparecer";
   localStorage.setItem("ovc-theme",theme);localStorage.setItem("ovc-font",font);
   document.documentElement.style.setProperty("--reader-font",fontType==="serif"?'Georgia,"Times New Roman",serif':"system-ui,sans-serif");
-  document.querySelectorAll("#fontTypeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.ft===fontType));
+  const fts=$("#fontTypeSelect");if(fts)fts.value=fontType;
   document.querySelectorAll("#wakeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.wake===wakePref));
   document.querySelectorAll("#vibSeg button").forEach(b=>b.classList.toggle("active",b.dataset.vib===vibPref));
   document.querySelectorAll("#angelusSeg button[data-angelus]").forEach(b=>b.classList.toggle("active",b.dataset.angelus===angelusPref));
@@ -694,11 +716,12 @@ document.querySelectorAll("nav.bottom button").forEach(b=>b.onclick=()=>{
   ["home","favs","settings"].forEach(v=>{const el=$("#view-"+v);if(el)el.classList.toggle("hidden",v!==b.dataset.view)});
   window.scrollTo({top:0});
 });
-document.querySelectorAll("#themeSeg button").forEach(b=>b.onclick=()=>{theme=b.dataset.theme;applyPrefs();toast("Tema aplicado")});
-document.querySelectorAll("#fontSeg button").forEach(b=>b.onclick=()=>{font=b.dataset.font;applyPrefs();toast("Letra da oração ajustada")});
-$("#aboutText").textContent="Orações Católicas v1.1.0 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
-document.querySelectorAll("#litSeg button").forEach(b=>b.onclick=()=>{litPref=b.dataset.lit;applyPrefs();toast("Cor litúrgica: "+b.textContent)});
-document.querySelectorAll("#fontTypeSeg button").forEach(b=>b.onclick=()=>{fontType=b.dataset.ft;applyPrefs();toast("Tipo de letra aplicado")});
+$("#themeSelect").onchange=e=>{theme=e.target.value;applyPrefs();toast("Tema aplicado")};
+$("#fontRange").addEventListener("input",e=>{font=e.target.value;applyPrefs()});
+$("#fontRange").addEventListener("change",()=>toast("Letra da oração em "+font+"px"));
+$("#aboutText").textContent="Orações Católicas v1.1.1 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
+$("#litSelect").onchange=e=>{litPref=e.target.value;applyPrefs();toast("Cor litúrgica aplicada")};
+$("#fontTypeSelect").onchange=e=>{fontType=e.target.value;applyPrefs();toast("Tipo de letra aplicado")};
 document.querySelectorAll("#wakeSeg button").forEach(b=>b.onclick=()=>{wakePref=b.dataset.wake;applyPrefs();applyWake();toast(wakePref==="on"?"Tela acesa ao rezar":"Tela acesa desligada")});
 $("#momentTerco").onclick=tercoGuiado;
 $("#angelusTest").onclick=async()=>{
