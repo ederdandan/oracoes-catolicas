@@ -95,6 +95,9 @@
   .reader-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
   .progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:14px 0}
   .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--gold));transition:width .25s}
+  .settings-group{margin:20px 2px 10px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .settings-group:first-of-type{margin-top:4px}
+  .font-preview{font-family:var(--reader-font);font-size:var(--reader);line-height:1.6;background:var(--surface);border:1px dashed var(--border);border-radius:16px;padding:14px 16px;margin-bottom:10px}
   .settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px 16px;margin-bottom:10px}
   .settings-row b{display:block}
   .settings-row small{color:var(--muted)}
@@ -142,7 +145,7 @@
       <h1>Orações Católicas</h1>
       <p>Para rezar em casa, na igreja e no caminho</p>
     </div>
-    <span class="version">v1.0.1</span>
+    <span class="version">v1.1.0</span>
   </div>
 </header>
 
@@ -196,16 +199,12 @@
 
   <section id="view-settings" class="hidden">
     <div class="section-title"><h2>Ajustes</h2><span>do seu jeito</span></div>
+
+    <div class="settings-group">Aparência</div>
     <div class="settings-row">
-      <div><b>Tema</b><small>claro, escuro ou papel de livro</small></div>
+      <div><b>Tema</b><small>livro, claro, escuro ou o do aparelho</small></div>
       <div class="seg" id="themeSeg">
-        <button data-theme="livro">Livro</button><button data-theme="claro">Claro</button><button data-theme="escuro">Escuro</button>
-      </div>
-    </div>
-    <div class="settings-row">
-      <div><b>Tamanho da letra da oração</b><small>para ler sem esforço</small></div>
-      <div class="seg" id="fontSeg">
-        <button data-font="17">A</button><button data-font="19">A+</button><button data-font="22">A++</button>
+        <button data-theme="livro">Livro</button><button data-theme="claro">Claro</button><button data-theme="escuro">Escuro</button><button data-theme="sistema">Aparelho</button>
       </div>
     </div>
     <div class="settings-row">
@@ -214,12 +213,23 @@
         <button data-lit="auto">Automática</button><button data-lit="verde">Verde</button><button data-lit="roxo">Roxo</button><button data-lit="branco">Branco</button><button data-lit="vermelho">Vermelho</button><button data-lit="rosa">Rosa</button>
       </div>
     </div>
+
+    <div class="settings-group">Leitura da oração</div>
     <div class="settings-row">
-      <div><b>Tipo de letra da oração</b><small>serifada de livro ou simples</small></div>
+      <div><b>Tamanho da letra</b><small>para ler sem esforço</small></div>
+      <div class="seg" id="fontSeg">
+        <button data-font="16">A−</button><button data-font="19">A</button><button data-font="22">A+</button><button data-font="26">A++</button>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div><b>Tipo de letra</b><small>serifada de livro ou simples</small></div>
       <div class="seg" id="fontTypeSeg">
         <button data-ft="serif">Livro</button><button data-ft="sans">Simples</button>
       </div>
     </div>
+    <div class="font-preview">Pai nosso que estais nos céus, santificado seja o vosso nome…<br><small style="color:var(--muted)">Prévia de como a oração vai aparecer</small></div>
+
+    <div class="settings-group">Ao rezar</div>
     <div class="settings-row">
       <div><b>Tela acesa ao rezar</b><small>não apaga no meio da oração</small></div>
       <div class="seg" id="wakeSeg">
@@ -227,9 +237,29 @@
       </div>
     </div>
     <div class="settings-row">
-      <div><b>Lembrete do Angelus</b><small>6h, 12h e 18h — no PWA final, com sua permissão</small></div>
-      <div class="seg"><button id="angelusTest">Testar aviso</button></div>
+      <div><b>Vibração no Terço guiado</b><small>um toque leve a cada Ave Maria</small></div>
+      <div class="seg" id="vibSeg">
+        <button data-vib="on">Ligada</button><button data-vib="off">Desligada</button>
+      </div>
     </div>
+    <div class="settings-row">
+      <div><b>Lembrete do Angelus</b><small>avisa às 6h, 12h e 18h com o app aberto ou instalado</small></div>
+      <div class="seg" id="angelusSeg">
+        <button data-angelus="on">Ligado</button><button data-angelus="off">Desligado</button><button id="angelusTest">Testar</button>
+      </div>
+    </div>
+
+    <div class="settings-group">Meus dados neste aparelho</div>
+    <div class="settings-row">
+      <div><b>Favoritas e recentes</b><small id="dataSummary"></small></div>
+      <div class="seg"><button id="clearRecents">Limpar recentes</button></div>
+    </div>
+    <div class="settings-row">
+      <div><b>Restaurar padrões</b><small>tema, letra e preferências de volta ao início</small></div>
+      <div class="seg"><button id="resetPrefs">Restaurar</button></div>
+    </div>
+
+    <div class="settings-group">Aplicativo</div>
     <div class="settings-row">
       <div><b>Instalar no aparelho</b><small>vira aplicativo e funciona offline</small></div>
       <div class="seg"><button id="installBtn">Instalar</button></div>
@@ -239,11 +269,22 @@
       <div class="seg"><button id="updateBtn">Atualizar</button></div>
     </div>
     <div class="settings-row">
+      <div><b>Compartilhar o aplicativo</b><small>mande para quem você quer bem</small></div>
+      <div class="seg"><button id="shareApp">Compartilhar</button></div>
+    </div>
+    <div class="settings-row">
+      <div><b>Companheiros de fé</b><small>os outros aplicativos da família</small></div>
+      <div class="seg">
+        <button data-link="https://ederdandan.github.io/liturgia-do-dia/">Liturgia do Dia</button>
+        <button data-link="https://ederdandan.github.io/conversando-com-catecismo/">Catecismo</button>
+      </div>
+    </div>
+    <div class="settings-row">
       <div><b>Sobre o aplicativo</b><small id="aboutText"></small></div>
     </div>
     <div class="catecismo">
       <h3>Fontes e cuidado doutrinário</h3>
-      <p>Textos tradicionais da Igreja, de domínio público ou de uso comum na piedade católica. As referências ao CIC ajudam a conferir a doutrina. Orações do livro <em>Manual de Orações e da Vida Cristã para Católicos</em> entram depois da conferência página a página com o exemplar do Eder — sem copiar o livro inteiro.</p>
+      <p>Textos tradicionais da Igreja, de domínio público ou de uso comum na piedade católica, cada um com a fonte indicada no rodapé. As referências ao CIC ajudam a conferir a doutrina. A estrutura foi inspirada no sumário do <em>Manual de Orações e da Vida Cristã para Católicos</em>, sem copiar o livro: onde o texto era próprio da edição, entrou oração pública ou texto do aplicativo sobre o mesmo tema.</p>
     </div>
   </section>
 </main>
@@ -446,6 +487,8 @@ function liturgyOf(date){
 let litPref=localStorage.getItem("ovc-lit")||"auto";
 let fontType=localStorage.getItem("ovc-ft")||"serif";
 let wakePref=localStorage.getItem("ovc-wake")||"on";
+let vibPref=localStorage.getItem("ovc-vib")||"on";
+let angelusPref=localStorage.getItem("ovc-angelus")||"off";
 let wakeLock=null;
 async function applyWake(){
   try{
@@ -464,7 +507,8 @@ function applyLiturgy(){
 }
 
 function applyPrefs(){
-  document.documentElement.dataset.theme=theme;
+  const resolved=theme==="sistema"?(matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro"):theme;
+  document.documentElement.dataset.theme=resolved;
   document.documentElement.style.setProperty("--reader",font+"px");
   document.querySelectorAll("#themeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.theme===theme));
   document.querySelectorAll("#fontSeg button").forEach(b=>b.classList.toggle("active",b.dataset.font===font));
@@ -472,7 +516,11 @@ function applyPrefs(){
   document.documentElement.style.setProperty("--reader-font",fontType==="serif"?'Georgia,"Times New Roman",serif':"system-ui,sans-serif");
   document.querySelectorAll("#fontTypeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.ft===fontType));
   document.querySelectorAll("#wakeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.wake===wakePref));
+  document.querySelectorAll("#vibSeg button").forEach(b=>b.classList.toggle("active",b.dataset.vib===vibPref));
+  document.querySelectorAll("#angelusSeg button[data-angelus]").forEach(b=>b.classList.toggle("active",b.dataset.angelus===angelusPref));
+  const ds=$("#dataSummary");if(ds)ds.textContent=favs.size+" favorita(s) · "+recents.length+" recente(s), só neste aparelho";
   localStorage.setItem("ovc-ft",fontType);localStorage.setItem("ovc-wake",wakePref);localStorage.setItem("ovc-lit",litPref);
+  localStorage.setItem("ovc-vib",vibPref);localStorage.setItem("ovc-angelus",angelusPref);
   applyLiturgy();
 }
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
@@ -600,7 +648,7 @@ function tercoGuiado(){
     </div>`);
     $("#tBead").onclick=()=>{
       conta++;
-      if(navigator.vibrate)navigator.vibrate(15);
+      if(vibPref==="on"&&navigator.vibrate)navigator.vibrate(15);
       if(conta>=10){
         if(dezena<4){dezena++;conta=0;toast("Glória ao Pai… Ó meu Jesus, perdoai-nos 🙏");step()}
         else{fim()}
@@ -643,12 +691,12 @@ $("#search").addEventListener("input",e=>{query=e.target.value.trim();render()})
 document.querySelectorAll("[data-moment]").forEach(b=>b.onclick=()=>guided(b.dataset.moment));
 document.querySelectorAll("nav.bottom button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("nav.bottom button").forEach(x=>x.classList.toggle("active",x===b));
-  ["home","favs","livro","settings"].forEach(v=>$("#view-"+v).classList.toggle("hidden",v!==b.dataset.view));
+  ["home","favs","settings"].forEach(v=>{const el=$("#view-"+v);if(el)el.classList.toggle("hidden",v!==b.dataset.view)});
   window.scrollTo({top:0});
 });
 document.querySelectorAll("#themeSeg button").forEach(b=>b.onclick=()=>{theme=b.dataset.theme;applyPrefs();toast("Tema aplicado")});
 document.querySelectorAll("#fontSeg button").forEach(b=>b.onclick=()=>{font=b.dataset.font;applyPrefs();toast("Letra da oração ajustada")});
-$("#aboutText").textContent="Orações Católicas v1.0.1 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
+$("#aboutText").textContent="Orações Católicas v1.1.0 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
 document.querySelectorAll("#litSeg button").forEach(b=>b.onclick=()=>{litPref=b.dataset.lit;applyPrefs();toast("Cor litúrgica: "+b.textContent)});
 document.querySelectorAll("#fontTypeSeg button").forEach(b=>b.onclick=()=>{fontType=b.dataset.ft;applyPrefs();toast("Tipo de letra aplicado")});
 document.querySelectorAll("#wakeSeg button").forEach(b=>b.onclick=()=>{wakePref=b.dataset.wake;applyPrefs();applyWake();toast(wakePref==="on"?"Tela acesa ao rezar":"Tela acesa desligada")});
@@ -671,7 +719,33 @@ $("#updateBtn").onclick=async()=>{
   location.reload();
 };
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+document.querySelectorAll("#vibSeg button").forEach(b=>b.onclick=()=>{vibPref=b.dataset.vib;applyPrefs();toast(vibPref==="on"?"Vibração ligada":"Vibração desligada")});
+document.querySelectorAll("#angelusSeg button[data-angelus]").forEach(b=>b.onclick=async()=>{
+  angelusPref=b.dataset.angelus;
+  if(angelusPref==="on"&&"Notification" in window&&Notification.permission==="default")await Notification.requestPermission();
+  applyPrefs();toast(angelusPref==="on"?"Lembrete do Angelus ligado: 6h, 12h e 18h":"Lembrete do Angelus desligado");
+});
+setInterval(()=>{
+  if(angelusPref!=="on"||!("Notification" in window)||Notification.permission!=="granted")return;
+  const n=new Date();
+  if([6,12,18].includes(n.getHours())&&n.getMinutes()===0&&localStorage.getItem("ovc-angelus-last")!==n.toDateString()+n.getHours()){
+    localStorage.setItem("ovc-angelus-last",n.toDateString()+n.getHours());
+    new Notification("Angelus 🔔",{body:"O Anjo do Senhor anunciou a Maria. Toque para rezar.",icon:"icons/icon-192.png"});
+  }
+},30000);
+$("#clearRecents").onclick=()=>{recents=[];localStorage.setItem("ovc-recents","[]");renderRecents();applyPrefs();toast("Recentes limpos")};
+$("#resetPrefs").onclick=()=>{
+  theme="livro";font="19";fontType="serif";wakePref="on";vibPref="on";litPref="auto";angelusPref="off";
+  applyPrefs();toast("Padrões restaurados");
+};
+$("#shareApp").onclick=async()=>{
+  const data={title:"Orações Católicas",text:"Orações católicas para cada momento do dia, com Terço guiado e cor do tempo litúrgico:",url:"https://ederdandan.github.io/oracoes-catolicas/"};
+  if(navigator.share){try{await navigator.share(data)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(data.text+" "+data.url);toast("Link copiado para compartilhar")}catch(e){toast("Compartilhar não disponível aqui")}}
+};
+document.querySelectorAll("[data-link]").forEach(b=>b.onclick=()=>window.open(b.dataset.link,"_blank","noopener"));
 applyPrefs();heroByHour();render();renderRecents();
+if(location.hash==="#ajustes")document.querySelector('nav.bottom button[data-view="settings"]').click();
 </script>
 </body>
 </html>
