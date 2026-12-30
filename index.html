@@ -150,7 +150,7 @@
       <h1>Orações Católicas</h1>
       <p>Para rezar em casa, na igreja e no caminho</p>
     </div>
-    <span class="version">v1.1.1</span>
+    <span class="version">v1.1.2</span>
   </div>
 </header>
 
@@ -579,13 +579,17 @@ function openSheet(html){$("#sheetBox").innerHTML='<div class="grab"></div>'+htm
 function closeSheet(){$("#sheet").classList.remove("open");applyWake()}
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+function cicLinks(cic){
+  return cic.replace(/(\d{1,4})(?:–(\d{1,4}))?/g,(m,a,b)=>
+    `<a href="https://ederdandan.github.io/conversando-com-catecismo/#/p/${a}" target="_blank" rel="noopener" title="Abrir o § ${a} no Conversando com o Catecismo" style="color:var(--green2);font-weight:800;text-decoration:underline;text-underline-offset:2px">${m}</a>`);
+}
 function prayerHTML(p,extra=""){
   const fav=favs.has(p.id);
   return `<div class="reader-cat">${p.c} · ${p.k==="pouco"?"tradicional pouco conhecida":"muito conhecida"}</div>
   <h2>${p.t}</h2><p class="when">${p.w}</p>${extra}
   <div class="prayer-text">${p.x}</div>
   <div class="prayer-source">Fonte: ${p.s}</div>
-  <div class="refbox"><b>Para entender melhor</b>Referência: ${p.cic} — aprofunde no <a href="https://ederdandan.github.io/conversando-com-catecismo/" target="_blank" rel="noopener" style="color:var(--green2);font-weight:700">Conversando com o Catecismo</a>.</div>
+  <div class="refbox"><b>Para entender melhor</b>Referência: ${cicLinks(p.cic)}<br><small style="color:var(--muted)">Toque num parágrafo para abri-lo direto no Conversando com o Catecismo.</small></div>
   <div class="reader-actions">
     <button class="btn plain" id="rFav">${fav?"★ Favorita":"☆ Favoritar"}</button>
     <button class="btn plain" id="rCopy">Copiar</button>
@@ -719,7 +723,7 @@ document.querySelectorAll("nav.bottom button").forEach(b=>b.onclick=()=>{
 $("#themeSelect").onchange=e=>{theme=e.target.value;applyPrefs();toast("Tema aplicado")};
 $("#fontRange").addEventListener("input",e=>{font=e.target.value;applyPrefs()});
 $("#fontRange").addEventListener("change",()=>toast("Letra da oração em "+font+"px"));
-$("#aboutText").textContent="Orações Católicas v1.1.1 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
+$("#aboutText").textContent="Orações Católicas v1.1.2 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
 $("#litSelect").onchange=e=>{litPref=e.target.value;applyPrefs();toast("Cor litúrgica aplicada")};
 $("#fontTypeSelect").onchange=e=>{fontType=e.target.value;applyPrefs();toast("Tipo de letra aplicado")};
 document.querySelectorAll("#wakeSeg button").forEach(b=>b.onclick=()=>{wakePref=b.dataset.wake;applyPrefs();applyWake();toast(wakePref==="on"?"Tela acesa ao rezar":"Tela acesa desligada")});
