@@ -89,6 +89,7 @@
   .sheet-box h2{font-family:Georgia,serif;font-size:30px;margin:8px 0 4px;line-height:1.15}
   .when{color:var(--muted);margin:0 0 16px;line-height:1.45}
   .prayer-text{font-family:var(--reader-font);font-size:var(--reader);line-height:1.75;white-space:pre-line;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px}
+  .prayer-source{margin-top:10px;text-align:right;font-size:13.5px;color:var(--muted);font-style:italic}
   .refbox{margin-top:14px;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:14px 16px;line-height:1.55;font-size:14.5px}
   .refbox b{display:block;margin-bottom:4px}
   .reader-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
@@ -141,7 +142,7 @@
       <h1>Orações Católicas</h1>
       <p>Para rezar em casa, na igreja e no caminho</p>
     </div>
-    <span class="version">v1.0.0</span>
+    <span class="version">v1.0.1</span>
   </div>
 </header>
 
@@ -192,15 +193,6 @@
     <div class="empty hidden" id="favEmpty">Você ainda não marcou nenhuma favorita.<br>Toque na estrela ☆ de uma oração para guardá-la aqui.</div>
   </section>
 
-  <section id="view-livro" class="hidden">
-    <div class="section-title"><h2>O livro, página a página</h2><span>análise do sumário</span></div>
-    <div class="catecismo" style="margin:0 0 14px">
-      <h3>Dá para colocar tudo? Quase tudo — do jeito certo</h3>
-      <p>O sumário tem <b id="bookTotal"></b> itens. A maioria são orações <b>tradicionais da Igreja</b>: entram com o texto tradicional, sem copiar a edição do livro. As que foram <b>compostas para o livro</b> (dizimista, desempregados, santos do Brasil, Arquidiocese de São Paulo…) entraram com <b>texto público/tradicional ou próprio do app</b> sobre o mesmo tema, indicado em cada oração. A segunda parte, <em>Fé e Vida Cristã</em>, vira a seção <b>Aprender</b>, ligada ao Conversando com o Catecismo.</p>
-    </div>
-    <div class="summary-cards" id="bookSummary"></div>
-    <div id="bookList"></div>
-  </section>
 
   <section id="view-settings" class="hidden">
     <div class="section-title"><h2>Ajustes</h2><span>do seu jeito</span></div>
@@ -259,7 +251,6 @@
 <nav class="bottom">
   <button data-view="home" class="active"><span class="ico">🙏</span>Orações</button>
   <button data-view="favs"><span class="ico">★</span>Favoritas</button>
-  <button data-view="livro"><span class="ico">📖</span>O Livro</button>
   <button data-view="settings"><span class="ico">⚙️</span>Ajustes</button>
 </nav>
 
@@ -425,35 +416,6 @@ const GUIDED={
  angelus:{title:"Angelus",steps:["angelus"]}
 };
 
-const BOOK=[
-["Principais orações do cristão",[["Sinal da Cruz",11,"ok"],["Persignar-se",11,"ok"],["Pai Nosso",12,"ok"],["Ave Maria",12,"ok"],["Glória",13,"ok"],["Profissão de fé (Símbolo dos Apóstolos)",13,"ok"],["Profissão de fé (Niceno-Constantinopolitano)",14,"ok"],["Oração ao Divino Espírito Santo",15,"ok"],["Invocação ao Espírito Santo",16,"ok"],["Atos de fé, esperança e caridade",16,"ok"],["Ato de contrição",17,"ok"],["Ato de arrependimento",18,"ok"],["Ato de oferecimento",19,"ok"]]],
-["Orações diárias",[["Oferecimento do dia",20,"ok"],["Oração da manhã",20,"ok"],["Oração da noite",21,"ok"],["Oração do anjo",22,"ok"],["Oração ao Anjo da Guarda",23,"ok"],["Antes das refeições",23,"ok"],["Depois das refeições",24,"ok"],["Algumas orações jaculatórias",25,"ok"]]],
-["Antes e depois da Missa",[["Oração de Santo Ambrósio (preparação)",26,"ok"],["São Tomás de Aquino (antes da Comunhão)",28,"ok"],["Atos breves antes da Comunhão",29,"ok"],["Atos breves depois da Comunhão",32,"ok"],["Oração a Jesus Crucificado",34,"ok"],["São Tomás de Aquino (depois da Missa)",34,"ok"]]],
-["Louvor e ladainha",[["Grande louvor à Santíssima Trindade (Te Deum)",36,"ok"],["Ladainha de todos os santos",39,"ok"]]],
-["Intenções da Igreja",[["Pela Igreja, pela pátria, pelo clero e pelo povo",42,"ok"],["Pelo Papa",43,"ok"],["Pelas missões",44,"ok"],["Pelas vocações sacerdotais, religiosas e laicais",45,"ok"],["Pelos leigos e leigas",46,"ok"],["Oração do dizimista",47,"ok"],["Pela unidade dos cristãos",48,"ok"],["A São Paulo pela Arquidiocese de São Paulo",49,"ok"]]],
-["Orações a Nossa Senhora",[["Consagração a Nossa Senhora",51,"ok"],["Consagração a Nossa Senhora Aparecida",52,"ok"],["Lembrai-vos",53,"ok"],["Saudação mariano-trinitária",54,"ok"],["Cântico de Maria (Magnificat)",54,"ok"],["Nossa Senhora do Trabalho",55,"ok"],["Dos desempregados a Nossa Senhora",56,"ok"],["Nossa Senhora do Ó",57,"ok"]]],
-["Santo Rosário",[["Mistérios gozosos",60,"ok"],["Mistérios dolorosos",62,"ok"],["Mistérios luminosos",64,"ok"],["Mistérios gloriosos",66,"ok"],["Agradecimento no final do Terço",68,"ok"],["Salve Rainha",68,"ok"],["Ladainha de Nossa Senhora",69,"ok"]]],
-["Antífonas marianas",[["Antífonas de Nossa Senhora do Ó",72,"ok"],["Ó Santa Mãe do Redentor",74,"ok"],["Salve Rainha do Céu",74,"ok"],["Rainha do Céu (Regina Caeli)",75,"ok"]]],
-["Santos do Brasil",[["São José de Anchieta",77,"ok"],["Santo Antônio de Sant'Ana Galvão",78,"ok"],["Santa Paulina",78,"ok"],["Santos Mártires de Cunhaú e Uruaçu",79,"ok"]]],
-["Orações pela família",[["Oração da família",81,"ok"],["Oração pela família",82,"ok"],["À Sagrada Família",83,"ok"],["A São José, pela família",84,"ok"],["Oração dos esposos",84,"ok"],["Da mulher grávida",85,"ok"],["De uma mãe pelos filhos",86,"ok"],["Dos filhos pelos pais, irmãos e parentes",88,"ok"],["Dos namorados e noivos",88,"ok"],["Das pessoas idosas",90,"ok"],["Consagração da família ao Sagrado Coração",91,"ok"]]],
-["Diversas intenções",[["Pelos enfermos",93,"ok"],["Pelos agonizantes",94,"ok"],["Pelos falecidos",95,"ok"],["Para a noite do Natal",96,"ok"],["Para o Ano Novo",98,"ok"]]],
-["Fé e Vida Cristã (2ª parte → Aprender)",[["Mandamentos da Lei de Deus",105,"form"],["Preceitos da Igreja",106,"form"],["Sacramentos da Igreja",106,"form"],["Dons do Divino Espírito Santo",107,"form"],["Frutos da ação do Espírito Santo",108,"form"],["Virtudes teologais",108,"form"],["Virtudes cardeais",109,"form"],["Condições para boa confissão",109,"form"],["Condições para pecado grave (mortal)",110,"form"],["Pecados capitais",110,"form"],["Pecados contra o Espírito Santo",111,"form"],["Pecados que bradam aos céus",111,"form"],["Últimas realidades",112,"form"],["Bem-aventuranças evangélicas",113,"form"],["Bem-aventuranças do lar cristão",114,"form"],["Obras de misericórdia corporais",116,"form"],["Obras de misericórdia espirituais",117,"form"]]]
-];
-function renderBook(){
-  const labels={ok:"já no aplicativo",trad:"texto tradicional",prop:"texto próprio",form:"seção Aprender"};
-  let counts={ok:0,trad:0,prop:0,form:0},total=0;
-  $("#bookList").innerHTML=BOOK.map(([g,items])=>{
-    items.forEach(i=>{counts[i[2]]++;total++});
-    return `<div class="bookgroup"><h3>${g}</h3>`+items.map(([t,pg,st])=>`<div class="bookitem"><span>${t}</span><span class="pg">p. ${pg}</span><span class="st ${st}">${labels[st]}</span></div>`).join("")+"</div>";
-  }).join("");
-  $("#bookTotal").textContent=total;
-  $("#bookSummary").innerHTML=
-    `<div class="moment"><span class="ico">✅</span><b>${counts.ok} já estão</b><small>no aplicativo</small></div>
-     <div class="moment"><span class="ico">📜</span><b>${counts.trad} tradicionais</b><small>entram na v1</small></div>
-     <div class="moment"><span class="ico">✍️</span><b>${counts.prop} texto próprio</b><small>mesmo tema, palavras nossas</small></div>
-     <div class="moment"><span class="ico">🎓</span><b>${counts.form} Aprender</b><small>ligado ao Catecismo</small></div>`;
-}
-
 const $=s=>document.querySelector(s);
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 let cat="Todas", query="";
@@ -552,7 +514,8 @@ function prayerHTML(p,extra=""){
   return `<div class="reader-cat">${p.c} · ${p.k==="pouco"?"tradicional pouco conhecida":"muito conhecida"}</div>
   <h2>${p.t}</h2><p class="when">${p.w}</p>${extra}
   <div class="prayer-text">${p.x}</div>
-  <div class="refbox"><b>Para entender melhor</b>Fonte: ${p.s}.<br>Referência: ${p.cic} — aprofunde no <a href="https://ederdandan.github.io/conversando-com-catecismo/" target="_blank" rel="noopener" style="color:var(--green2);font-weight:700">Conversando com o Catecismo</a>.</div>
+  <div class="prayer-source">Fonte: ${p.s}</div>
+  <div class="refbox"><b>Para entender melhor</b>Referência: ${p.cic} — aprofunde no <a href="https://ederdandan.github.io/conversando-com-catecismo/" target="_blank" rel="noopener" style="color:var(--green2);font-weight:700">Conversando com o Catecismo</a>.</div>
   <div class="reader-actions">
     <button class="btn plain" id="rFav">${fav?"★ Favorita":"☆ Favoritar"}</button>
     <button class="btn plain" id="rCopy">Copiar</button>
@@ -563,8 +526,8 @@ function prayerHTML(p,extra=""){
 function bindReader(p){
   $("#rClose").onclick=closeSheet;
   $("#rFav").onclick=()=>{toggleFav(p.id);openPrayer(p.id)};
-  $("#rCopy").onclick=async()=>{try{await navigator.clipboard.writeText(p.t+"\n\n"+p.x);toast("Oração copiada")}catch(e){toast("Não consegui copiar neste aparelho")}};
-  $("#rShare").onclick=async()=>{const data={title:p.t,text:p.t+"\n\n"+p.x};if(navigator.share){try{await navigator.share(data)}catch(e){}}else{try{await navigator.clipboard.writeText(data.text);toast("Copiada para compartilhar")}catch(e){toast("Compartilhar não disponível aqui")}}};
+  $("#rCopy").onclick=async()=>{try{await navigator.clipboard.writeText(p.t+"\n\n"+p.x+"\n\nFonte: "+p.s);toast("Oração copiada")}catch(e){toast("Não consegui copiar neste aparelho")}};
+  $("#rShare").onclick=async()=>{const data={title:p.t,text:p.t+"\n\n"+p.x+"\n\nFonte: "+p.s};if(navigator.share){try{await navigator.share(data)}catch(e){}}else{try{await navigator.clipboard.writeText(data.text);toast("Copiada para compartilhar")}catch(e){toast("Compartilhar não disponível aqui")}}};
 }
 let recents=JSON.parse(localStorage.getItem("ovc-recents")||"[]");
 function renderRecents(){
@@ -584,6 +547,7 @@ function guided(key){
       <div class="progress"><i style="width:${pct}%"></i></div>
       <h2>${p.t}</h2><p class="when">${p.w}</p>
       <div class="prayer-text">${p.x}</div>
+      <div class="prayer-source">Fonte: ${p.s}</div>
       <div class="reader-actions">
         ${i>0?'<button class="btn plain" id="gPrev">← Anterior</button>':""}
         <button class="btn" id="gNext">${i<g.steps.length-1?"Rezei · próxima →":"Amém · terminar"}</button>
@@ -684,7 +648,7 @@ document.querySelectorAll("nav.bottom button").forEach(b=>b.onclick=()=>{
 });
 document.querySelectorAll("#themeSeg button").forEach(b=>b.onclick=()=>{theme=b.dataset.theme;applyPrefs();toast("Tema aplicado")});
 document.querySelectorAll("#fontSeg button").forEach(b=>b.onclick=()=>{font=b.dataset.font;applyPrefs();toast("Letra da oração ajustada")});
-$("#aboutText").textContent="Orações Católicas v1.0.0 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
+$("#aboutText").textContent="Orações Católicas v1.0.1 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
 document.querySelectorAll("#litSeg button").forEach(b=>b.onclick=()=>{litPref=b.dataset.lit;applyPrefs();toast("Cor litúrgica: "+b.textContent)});
 document.querySelectorAll("#fontTypeSeg button").forEach(b=>b.onclick=()=>{fontType=b.dataset.ft;applyPrefs();toast("Tipo de letra aplicado")});
 document.querySelectorAll("#wakeSeg button").forEach(b=>b.onclick=()=>{wakePref=b.dataset.wake;applyPrefs();applyWake();toast(wakePref==="on"?"Tela acesa ao rezar":"Tela acesa desligada")});
@@ -707,7 +671,7 @@ $("#updateBtn").onclick=async()=>{
   location.reload();
 };
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
-applyPrefs();heroByHour();render();renderBook();renderRecents();
+applyPrefs();heroByHour();render();renderRecents();
 </script>
 </body>
 </html>
