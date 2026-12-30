@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="livro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#182f4f">
+<title>Orações Católicas — orações da vida cristã</title>
+<meta name="description" content="Orações católicas tradicionais para cada momento do dia: Terço guiado, cor do tempo litúrgico, favoritas e referências ao Catecismo. Funciona offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --green:#182f4f;--green2:#1b6b3a;--gold:#c9a227;--gold2:#e7c65a;
+    --bg:#f4ecd9;--surface:#fffaf0;--surface2:#efe3c8;--text:#2c2416;--muted:#6f6248;
+    --border:#ddcda6;--shadow:0 10px 30px rgba(60,45,10,.14);--reader:19px;
+    --lit:#182f4f;--lit2:#1b6b3a;--reader-font:Georgia,"Times New Roman",serif;
+  }
+  html[data-liturgy="roxo"]{--lit:#45246b;--lit2:#5d348c}
+  html[data-liturgy="branco"]{--lit:#8a6d1f;--lit2:#b08a24}
+  html[data-liturgy="vermelho"]{--lit:#7e1a20;--lit2:#a3242c}
+  html[data-liturgy="rosa"]{--lit:#9c4a63;--lit2:#bb6480}
+  html[data-theme="claro"]{--bg:#f6f7f4;--surface:#ffffff;--surface2:#eaf2ea;--text:#1d2a1f;--muted:#5d6d5f;--border:#d8e2d8;--shadow:0 10px 30px rgba(20,60,30,.10)}
+  html[data-theme="escuro"]{--bg:#101711;--surface:#1a241c;--surface2:#243128;--text:#f0ead8;--muted:#b8b39d;--border:#354438;--shadow:0 10px 30px rgba(0,0,0,.4)}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  header.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--lit2),var(--lit));color:#fff;padding:14px 16px 12px;box-shadow:var(--shadow)}
+  .top-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .mark{width:46px;height:46px;flex:0 0 46px;border:2px solid var(--gold2);border-radius:14px;display:grid;place-items:center;font-size:26px;color:var(--gold2);background:rgba(255,255,255,.06)}
+  .brand h1{margin:0;font-size:21px;line-height:1.1;font-family:Georgia,serif;font-weight:600}
+  .brand p{margin:3px 0 0;font-size:12.5px;opacity:.86}
+  .version{margin-left:auto;font-size:11px;border:1px solid rgba(255,255,255,.45);padding:4px 8px;border-radius:999px;white-space:nowrap}
+  main{max-width:1100px;margin:0 auto;padding:16px 14px 96px}
+  .hero{background:linear-gradient(150deg,var(--lit2),var(--lit) 60%,#12241a);color:#fff;border-radius:22px;padding:22px 20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .hero:after{content:"✝";position:absolute;right:8px;top:-28px;font-size:150px;color:rgba(231,198,90,.16);font-family:Georgia,serif}
+  .hero .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+  .hero h2{font-family:Georgia,serif;font-size:30px;margin:8px 0 6px;max-width:620px;line-height:1.15;position:relative;z-index:1}
+  .hero p{margin:0;max-width:620px;line-height:1.5;opacity:.94;position:relative;z-index:1}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+  button{font:inherit;cursor:pointer}
+  .btn{border:0;border-radius:999px;padding:11px 18px;font-weight:700;background:var(--gold);color:#2c2100}
+  .btn.secondary{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5)}
+  .btn.plain{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+  .section-title{display:flex;align-items:baseline;gap:10px;margin:26px 2px 12px}
+  .section-title h2{font-family:Georgia,serif;font-size:22px;margin:0}
+  .section-title span{color:var(--muted);font-size:13px}
+  .moments{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .moment{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px 10px;text-align:center;color:var(--text);box-shadow:0 4px 14px rgba(60,45,10,.06)}
+  .moment .ico{font-size:24px;display:block;margin-bottom:6px}
+  .moment b{font-size:14px;display:block}
+  .moment small{color:var(--muted);font-size:11.5px}
+  .search{width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px;outline:none}
+  .search:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(27,107,58,.18)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
+  .chip.active{background:var(--lit);color:#fff;border-color:var(--lit)}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;text-align:left;color:var(--text);width:100%;box-shadow:0 4px 14px rgba(60,45,10,.05);position:relative}
+  .card:hover{border-color:var(--gold)}
+  .card .cat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green2);font-weight:800}
+  html[data-theme="escuro"] .card .cat{color:var(--gold2)}
+  .card h3{font-family:Georgia,serif;font-size:20px;margin:6px 34px 6px 0;line-height:1.2}
+  .card p{margin:0;color:var(--muted);line-height:1.45;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .badge{font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-weight:600}
+  .badge.gold{background:rgba(201,162,39,.16);color:#7a5d00;border-color:rgba(201,162,39,.45)}
+  html[data-theme="escuro"] .badge.gold{color:var(--gold2)}
+  .fav{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);font-size:18px;color:var(--muted)}
+  .fav.on{color:#b8860b;border-color:var(--gold);background:rgba(201,162,39,.15)}
+  .empty{background:var(--surface);border:1px dashed var(--border);border-radius:18px;padding:28px 18px;text-align:center;color:var(--muted);line-height:1.5}
+  .catecismo{margin-top:26px;background:var(--surface);border:1px solid var(--border);border-left:6px solid var(--gold);border-radius:18px;padding:18px;line-height:1.55}
+  .catecismo h3{margin:0 0 6px;font-family:Georgia,serif}
+  .catecismo p{margin:0;color:var(--muted)}
+  .catecismo a{color:var(--green2);font-weight:700}
+  html[data-theme="escuro"] .catecismo a{color:var(--gold2)}
+  nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+  nav.bottom button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px;border-radius:12px}
+  nav.bottom button .ico{font-size:20px}
+  nav.bottom button.active{color:var(--green2)}
+  html[data-theme="escuro"] nav.bottom button.active{color:var(--gold2)}
+  .sheet{position:fixed;inset:0;z-index:50;background:rgba(10,20,12,.55);display:none;align-items:flex-end;justify-content:center}
+  .sheet.open{display:flex}
+  .sheet-box{background:var(--bg);width:100%;max-width:760px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 20px 34px;box-shadow:var(--shadow)}
+  .sheet-box .grab{width:44px;height:5px;border-radius:99px;background:var(--border);margin:0 auto 16px}
+  .reader-cat{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green2);font-weight:800}
+  html[data-theme="escuro"] .reader-cat{color:var(--gold2)}
+  .sheet-box h2{font-family:Georgia,serif;font-size:30px;margin:8px 0 4px;line-height:1.15}
+  .when{color:var(--muted);margin:0 0 16px;line-height:1.45}
+  .prayer-text{font-family:var(--reader-font);font-size:var(--reader);line-height:1.75;white-space:pre-line;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px}
+  .refbox{margin-top:14px;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:14px 16px;line-height:1.55;font-size:14.5px}
+  .refbox b{display:block;margin-bottom:4px}
+  .reader-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:14px 0}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--gold));transition:width .25s}
+  .settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px 16px;margin-bottom:10px}
+  .settings-row b{display:block}
+  .settings-row small{color:var(--muted)}
+  .seg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .seg button{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:8px 12px;font-weight:700;font-size:13px}
+  .seg button.active{background:var(--lit);color:#fff;border-color:var(--lit)}
+  .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:#173d24;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  .hidden{display:none!important}
+  .litline{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;margin-top:14px;position:relative;z-index:1}
+  .litdot{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--gold2)}
+  a.btn{text-decoration:none;display:inline-block}
+  .beads{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+  .bead{width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);background:var(--surface)}
+  .bead.done{background:var(--lit);border-color:var(--lit)}
+  .bigcount{font-family:Georgia,serif;font-size:64px;text-align:center;line-height:1;margin:8px 0}
+  .bookgroup{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:12px}
+  .bookgroup h3{font-family:Georgia,serif;margin:0 0 10px;font-size:19px}
+  .bookitem{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--border);font-size:14.5px}
+  .bookitem:first-of-type{border-top:0}
+  .bookitem .pg{color:var(--muted);font-size:12px;white-space:nowrap}
+  .bookitem .st{margin-left:auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .st.ok{background:rgba(27,107,58,.15);color:#182f4f}.st.trad{background:rgba(201,162,39,.2);color:#7a5d00}
+  .st.prop{background:rgba(156,74,99,.16);color:#8a3a54}.st.form{background:rgba(69,36,107,.14);color:#45246b}
+  html[data-theme="escuro"] .st.ok{color:#9fd8ae}html[data-theme="escuro"] .st.trad{color:var(--gold2)}
+  html[data-theme="escuro"] .st.prop{color:#e8a9bd}html[data-theme="escuro"] .st.form{color:#c9aef0}
+  .summary-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  .summary-cards .moment{cursor:default}
+  @media(min-width:760px){.summary-cards{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:760px){
+    .grid{grid-template-columns:1fr 1fr}
+    .moments{grid-template-columns:repeat(4,1fr)}
+    .sheet{align-items:center;padding:24px}
+    .sheet-box{border-radius:24px}
+    .hero h2{font-size:38px}
+  }
+  @media(max-width:430px){.moments{grid-template-columns:repeat(2,1fr)}.brand h1{font-size:18px}.version{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="mark" aria-hidden="true">✝</div>
+    <div class="brand">
+      <h1>Orações Católicas</h1>
+      <p>Para rezar em casa, na igreja e no caminho</p>
+    </div>
+    <span class="version">v1.0.0</span>
+  </div>
+</header>
+
+<main>
+  <section id="view-home">
+    <div class="hero">
+      <div class="kicker" id="todayLabel">Hoje</div>
+      <h2 id="heroTitle">Comece o dia com Deus</h2>
+      <p id="heroText">Uma oração para este momento, sem pressa. Toque e reze.</p>
+      <div><span class="litline"><span class="litdot" id="litDot"></span><span id="litLabel">Tempo litúrgico</span></span></div>
+      <div class="hero-actions">
+        <button class="btn" id="heroPray">Rezar agora</button>
+        <button class="btn secondary" id="heroGuided">Oração da manhã guiada</button>
+        <a class="btn secondary" href="https://ederdandan.github.io/liturgia-do-dia/" target="_blank" rel="noopener">📖 Liturgia do Dia</a>
+      </div>
+    </div>
+
+    <div class="section-title"><h2>Para cada momento</h2><span>atalhos rápidos</span></div>
+    <div class="moments">
+      <button class="moment" data-moment="manha"><span class="ico">🌅</span><b>Manhã</b><small>oferecer o dia</small></button>
+      <button class="moment" data-moment="angelus"><span class="ico">🔔</span><b>Angelus</b><small>6h · 12h · 18h</small></button>
+      <button class="moment" data-moment="missa"><span class="ico">⛪</span><b>Missa</b><small>antes e depois</small></button>
+      <button class="moment" data-moment="noite"><span class="ico">🌙</span><b>Noite</b><small>exame e descanso</small></button>
+      <button class="moment" id="momentTerco"><span class="ico">📿</span><b>Terço guiado</b><small>conta as Ave-Marias</small></button>
+      <a class="moment" style="text-decoration:none" href="https://ederdandan.github.io/liturgia-do-dia/" target="_blank" rel="noopener"><span class="ico">📖</span><b>Liturgia do Dia</b><small>leituras de hoje ↗</small></a>
+    </div>
+    <div id="recentWrap" class="hidden">
+      <div class="section-title"><h2>Continuar rezando</h2><span>recentes neste aparelho</span></div>
+      <div class="grid" id="recentGrid"></div>
+    </div>
+
+    <div class="section-title"><h2>Buscar uma oração</h2><span id="countLabel"></span></div>
+    <input class="search" id="search" type="search" placeholder="Ex.: São José, Espírito Santo, defuntos, refeição…" autocomplete="off">
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="empty">Nenhuma oração encontrada com essa busca.<br>Tente outra palavra ou toque em “Todas”.</div>
+
+    <div class="catecismo">
+      <h3>Quer entender o que você reza?</h3>
+      <p>Cada oração traz a referência do Catecismo da Igreja Católica (CIC). Para aprofundar, converse no nosso
+      <a href="https://ederdandan.github.io/conversando-com-catecismo/" target="_blank" rel="noopener">Conversando com o Catecismo</a>.</p>
+    </div>
+  </section>
+
+  <section id="view-favs" class="hidden">
+    <div class="section-title"><h2>Minhas favoritas</h2><span>guardadas neste aparelho</span></div>
+    <div class="grid" id="favGrid"></div>
+    <div class="empty hidden" id="favEmpty">Você ainda não marcou nenhuma favorita.<br>Toque na estrela ☆ de uma oração para guardá-la aqui.</div>
+  </section>
+
+  <section id="view-livro" class="hidden">
+    <div class="section-title"><h2>O livro, página a página</h2><span>análise do sumário</span></div>
+    <div class="catecismo" style="margin:0 0 14px">
+      <h3>Dá para colocar tudo? Quase tudo — do jeito certo</h3>
+      <p>O sumário tem <b id="bookTotal"></b> itens. A maioria são orações <b>tradicionais da Igreja</b>: entram com o texto tradicional, sem copiar a edição do livro. As que foram <b>compostas para o livro</b> (dizimista, desempregados, santos do Brasil, Arquidiocese de São Paulo…) entraram com <b>texto público/tradicional ou próprio do app</b> sobre o mesmo tema, indicado em cada oração. A segunda parte, <em>Fé e Vida Cristã</em>, vira a seção <b>Aprender</b>, ligada ao Conversando com o Catecismo.</p>
+    </div>
+    <div class="summary-cards" id="bookSummary"></div>
+    <div id="bookList"></div>
+  </section>
+
+  <section id="view-settings" class="hidden">
+    <div class="section-title"><h2>Ajustes</h2><span>do seu jeito</span></div>
+    <div class="settings-row">
+      <div><b>Tema</b><small>claro, escuro ou papel de livro</small></div>
+      <div class="seg" id="themeSeg">
+        <button data-theme="livro">Livro</button><button data-theme="claro">Claro</button><button data-theme="escuro">Escuro</button>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div><b>Tamanho da letra da oração</b><small>para ler sem esforço</small></div>
+      <div class="seg" id="fontSeg">
+        <button data-font="17">A</button><button data-font="19">A+</button><button data-font="22">A++</button>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div><b>Cor do tempo litúrgico</b><small>automática pela data, ou fixa</small></div>
+      <div class="seg" id="litSeg">
+        <button data-lit="auto">Automática</button><button data-lit="verde">Verde</button><button data-lit="roxo">Roxo</button><button data-lit="branco">Branco</button><button data-lit="vermelho">Vermelho</button><button data-lit="rosa">Rosa</button>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div><b>Tipo de letra da oração</b><small>serifada de livro ou simples</small></div>
+      <div class="seg" id="fontTypeSeg">
+        <button data-ft="serif">Livro</button><button data-ft="sans">Simples</button>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div><b>Tela acesa ao rezar</b><small>não apaga no meio da oração</small></div>
+      <div class="seg" id="wakeSeg">
+        <button data-wake="on">Ligada</button><button data-wake="off">Desligada</button>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div><b>Lembrete do Angelus</b><small>6h, 12h e 18h — no PWA final, com sua permissão</small></div>
+      <div class="seg"><button id="angelusTest">Testar aviso</button></div>
+    </div>
+    <div class="settings-row">
+      <div><b>Instalar no aparelho</b><small>vira aplicativo e funciona offline</small></div>
+      <div class="seg"><button id="installBtn">Instalar</button></div>
+    </div>
+    <div class="settings-row">
+      <div><b>Buscar atualização</b><small>limpa a cópia guardada e recarrega</small></div>
+      <div class="seg"><button id="updateBtn">Atualizar</button></div>
+    </div>
+    <div class="settings-row">
+      <div><b>Sobre o aplicativo</b><small id="aboutText"></small></div>
+    </div>
+    <div class="catecismo">
+      <h3>Fontes e cuidado doutrinário</h3>
+      <p>Textos tradicionais da Igreja, de domínio público ou de uso comum na piedade católica. As referências ao CIC ajudam a conferir a doutrina. Orações do livro <em>Manual de Orações e da Vida Cristã para Católicos</em> entram depois da conferência página a página com o exemplar do Eder — sem copiar o livro inteiro.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom">
+  <button data-view="home" class="active"><span class="ico">🙏</span>Orações</button>
+  <button data-view="favs"><span class="ico">★</span>Favoritas</button>
+  <button data-view="livro"><span class="ico">📖</span>O Livro</button>
+  <button data-view="settings"><span class="ico">⚙️</span>Ajustes</button>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="sheet-box" id="sheetBox"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS=["Todas","Essenciais","Manhã e noite","Maria","Espírito Santo","Missa e Eucaristia","Santos","Família e vida","Intenções da Igreja","Defuntos","Fé e vida cristã","Pouco conhecidas"];
+const P=[
+{id:"sinal-cruz",t:"Sinal da Cruz",c:"Essenciais",k:"conhecida",w:"Ao começar e terminar qualquer oração.",s:"Tradição apostólica",cic:"CIC §§ 2157, 1235",x:"Em nome do Pai, e do Filho, e do Espírito Santo. Amém."},
+{id:"pai-nosso",t:"Pai Nosso",c:"Essenciais",k:"conhecida",w:"A oração que o próprio Jesus nos ensinou (Mt 6,9-13).",s:"Sagrada Escritura",cic:"CIC §§ 2759–2865",x:"Pai nosso que estais nos céus,\nsantificado seja o vosso nome;\nvenha a nós o vosso Reino;\nseja feita a vossa vontade,\nassim na terra como no céu.\n\nO pão nosso de cada dia nos dai hoje;\nperdoai-nos as nossas ofensas,\nassim como nós perdoamos a quem nos tem ofendido;\ne não nos deixeis cair em tentação,\nmas livrai-nos do mal. Amém."},
+{id:"ave-maria",t:"Ave Maria",c:"Essenciais",k:"conhecida",w:"Saudação do Anjo e de Santa Isabel, com a súplica da Igreja.",s:"Lc 1,28.42 e Tradição",cic:"CIC §§ 2676–2677",x:"Ave Maria, cheia de graça,\no Senhor é convosco;\nbendita sois vós entre as mulheres\ne bendito é o fruto do vosso ventre, Jesus.\n\nSanta Maria, Mãe de Deus,\nrogai por nós, pecadores,\nagora e na hora de nossa morte. Amém."},
+{id:"gloria",t:"Glória ao Pai",c:"Essenciais",k:"conhecida",w:"Louvor à Santíssima Trindade, no fim de muitas orações.",s:"Tradição da Igreja",cic:"CIC §§ 2639, 2589",x:"Glória ao Pai, e ao Filho, e ao Espírito Santo.\nComo era no princípio, agora e sempre. Amém."},
+{id:"credo",t:"Credo — Símbolo dos Apóstolos",c:"Essenciais",k:"conhecida",w:"A profissão de fé do Batismo e do Rosário.",s:"Tradição apostólica",cic:"CIC §§ 185–197",x:"Creio em Deus Pai todo-poderoso,\nCriador do céu e da terra;\ne em Jesus Cristo, seu único Filho, nosso Senhor,\nque foi concebido pelo poder do Espírito Santo;\nnasceu da Virgem Maria;\npadeceu sob Pôncio Pilatos,\nfoi crucificado, morto e sepultado;\ndesceu à mansão dos mortos;\nressuscitou ao terceiro dia;\nsubiu aos céus;\nestá sentado à direita de Deus Pai todo-poderoso,\nde onde há de vir a julgar os vivos e os mortos.\n\nCreio no Espírito Santo,\nna santa Igreja católica,\nna comunhão dos santos,\nna remissão dos pecados,\nna ressurreição da carne,\nna vida eterna. Amém."},
+{id:"ato-contricao",t:"Ato de Contrição",c:"Essenciais",k:"conhecida",w:"Antes da Confissão e no exame de consciência da noite.",s:"Tradição da Igreja",cic:"CIC §§ 1451–1453",x:"Meu Deus, eu me arrependo de todo o coração\nde vos ter ofendido,\nporque sois infinitamente bom\ne o pecado vos desagrada.\n\nProponho firmemente, com a ajuda da vossa graça,\nnão mais pecar e fugir das ocasiões de pecado.\nSenhor, tende piedade de mim. Amém."},
+{id:"atos-virtudes",t:"Atos de Fé, Esperança e Caridade",c:"Essenciais",k:"conhecida",w:"As três virtudes teologais, para renovar a vida cristã.",s:"Tradição da Igreja",cic:"CIC §§ 1812–1829",x:"Meu Deus, creio firmemente em vós,\nporque sois a verdade infalível.\n\nMeu Deus, espero em vós com firme confiança,\nporque sois fiel às vossas promessas.\n\nMeu Deus, amo-vos de todo o coração,\nporque sois infinitamente bom\ne digno de ser amado sobre todas as coisas;\ne amo o meu próximo como a mim mesmo, por amor de vós. Amém."},
+{id:"anjo-guarda",t:"Ao Anjo da Guarda",c:"Essenciais",k:"conhecida",w:"Para pedir a proteção do anjo que Deus nos deu.",s:"Tradição da Igreja",cic:"CIC § 336",x:"Santo Anjo do Senhor,\nmeu zeloso guardador,\nse a ti me confiou a piedade divina,\nsempre me rege, guarda, governa e ilumina. Amém."},
+{id:"oferecimento",t:"Oferecimento do Dia",c:"Manhã e noite",k:"conhecida",w:"Logo ao acordar: entregar o dia inteiro a Deus.",s:"Apostolado da Oração (tradicional)",cic:"CIC §§ 901, 2710",x:"Ó Jesus, por meio do Coração Imaculado de Maria,\neu vos ofereço as orações, obras, alegrias e sofrimentos deste dia,\nem reparação de nossas ofensas\ne por todas as intenções de vosso Sagrado Coração,\nem união com o Santo Sacrifício da Missa em todo o mundo,\npela salvação das almas, pela reparação dos pecados,\npela reunião de todos os cristãos\ne nas intenções do Santo Padre para este mês. Amém."},
+{id:"benedictus",t:"Cântico de Zacarias (Benedictus)",c:"Manhã e noite",k:"pouco",w:"Oração da manhã da Liturgia das Horas (Laudes).",s:"Lc 1,68-79",cic:"CIC §§ 2619, 2639",x:"Bendito seja o Senhor, Deus de Israel,\nporque visitou e redimiu o seu povo,\ne suscitou para nós uma força de salvação\nna casa de Davi, seu servo,\ncomo prometera pela boca dos seus santos profetas,\ndesde os tempos antigos:\nsalvação dos nossos inimigos\ne das mãos de todos os que nos odeiam.\n\nAssim manifestou a sua misericórdia aos nossos pais\ne se lembrou da sua santa aliança,\ndo juramento que fez a Abraão, nosso pai:\nconceder-nos que, livres das mãos dos inimigos,\no sirvamos sem temor,\nem santidade e justiça, diante dele,\ntodos os dias da nossa vida.\n\nE tu, menino, serás chamado profeta do Altíssimo,\nporque irás adiante do Senhor a preparar os seus caminhos,\npara dar ao seu povo o conhecimento da salvação,\npela remissão dos seus pecados,\ngraças à ternura e misericórdia do nosso Deus,\nque nos visita como o sol nascente do alto,\npara iluminar os que jazem nas trevas e na sombra da morte\ne dirigir os nossos passos no caminho da paz."},
+{id:"magnificat",t:"Cântico de Maria (Magnificat)",c:"Manhã e noite",k:"conhecida",w:"Oração da tarde (Vésperas): Maria louva a Deus.",s:"Lc 1,46-55",cic:"CIC §§ 2619, 2675",x:"A minha alma engrandece o Senhor\ne o meu espírito se alegra em Deus, meu Salvador,\nporque olhou para a humildade da sua serva.\nDoravante todas as gerações me chamarão bem-aventurada,\nporque o Todo-poderoso fez em mim grandes coisas.\nSanto é o seu nome,\ne a sua misericórdia se estende de geração em geração\nsobre os que o temem.\n\nManifestou o poder do seu braço\ne dispersou os soberbos de coração.\nDepôs os poderosos dos seus tronos\ne exaltou os humildes.\nEncheu de bens os famintos\ne despediu os ricos de mãos vazias.\nSocorreu Israel, seu servo,\nlembrando-se da sua misericórdia,\ncomo prometera aos nossos pais,\na Abraão e à sua descendência, para sempre."},
+{id:"nunc-dimittis",t:"Cântico de Simeão (Nunc Dimittis)",c:"Manhã e noite",k:"pouco",w:"Oração da noite (Completas), antes de dormir.",s:"Lc 2,29-32",cic:"CIC § 2619",x:"Agora, Senhor, podeis deixar o vosso servo\nir em paz, segundo a vossa palavra,\nporque os meus olhos viram a vossa salvação,\nque preparastes diante de todos os povos:\nluz para iluminar as nações\ne glória do vosso povo Israel."},
+{id:"antes-refeicao",t:"Antes das Refeições",c:"Manhã e noite",k:"conhecida",w:"Ação de graças pelo alimento e por quem não tem.",s:"Tradição da Igreja",cic:"CIC §§ 2637, 2834",x:"Abençoai, Senhor, estes alimentos\nque vamos receber da vossa bondade.\nAbençoai também as mãos que os prepararam\ne dai pão a quem não tem. Amém."},
+{id:"depois-refeicao",t:"Depois das Refeições",c:"Manhã e noite",k:"pouco",w:"Agradecer a Deus depois de comer.",s:"Tradição da Igreja",cic:"CIC § 2637",x:"Nós vos damos graças, Deus todo-poderoso,\npor todos os vossos benefícios.\nVós que viveis e reinais pelos séculos dos séculos. Amém.\n\nE as almas dos fiéis defuntos,\npela misericórdia de Deus, descansem em paz. Amém."},
+{id:"salve-rainha",t:"Salve Rainha",c:"Maria",k:"conhecida",w:"No fim do Rosário e das Completas.",s:"Tradição medieval",cic:"CIC §§ 2675–2679",x:"Salve, Rainha, Mãe de misericórdia,\nvida, doçura e esperança nossa, salve!\nA vós bradamos, os degredados filhos de Eva.\nA vós suspiramos, gemendo e chorando\nneste vale de lágrimas.\n\nEia, pois, advogada nossa,\nesses vossos olhos misericordiosos a nós volvei;\ne depois deste desterro nos mostrai Jesus,\nbendito fruto do vosso ventre.\nÓ clemente, ó piedosa, ó doce Virgem Maria!\n\nRogai por nós, Santa Mãe de Deus,\npara que sejamos dignos das promessas de Cristo. Amém."},
+{id:"angelus",t:"Angelus",c:"Maria",k:"conhecida",w:"Às 6h, ao meio-dia e às 18h. No tempo pascal, reza-se a Regina Caeli.",s:"Tradição da Igreja",cic:"CIC §§ 971, 2678",x:"O Anjo do Senhor anunciou a Maria.\nE ela concebeu do Espírito Santo.\nAve Maria…\n\nEis aqui a serva do Senhor.\nFaça-se em mim segundo a vossa palavra.\nAve Maria…\n\nE o Verbo se fez carne.\nE habitou entre nós.\nAve Maria…\n\nRogai por nós, Santa Mãe de Deus,\npara que sejamos dignos das promessas de Cristo.\n\nOremos: Infundi, Senhor, em nossos corações a vossa graça,\npara que nós, que conhecemos pela anunciação do Anjo\na encarnação de Jesus Cristo, vosso Filho,\ncheguemos, por sua Paixão e Cruz,\nà glória da Ressurreição. Por Cristo, nosso Senhor. Amém."},
+{id:"regina-caeli",t:"Regina Caeli (Rainha do Céu)",c:"Maria",k:"pouco",w:"Substitui o Angelus no tempo pascal.",s:"Tradição da Igreja",cic:"CIC §§ 971, 2678",x:"Rainha do céu, alegrai-vos, aleluia!\nPorque aquele que merecestes trazer em vosso seio, aleluia,\nressuscitou, como disse, aleluia.\nRogai por nós a Deus, aleluia!\n\nAlegrai-vos e exultai, Virgem Maria, aleluia!\nPorque o Senhor ressuscitou verdadeiramente, aleluia!\n\nOremos: Ó Deus, que pela Ressurreição de vosso Filho,\nnosso Senhor Jesus Cristo, alegrastes o mundo,\nconcedei-nos, por intercessão da Virgem Maria, sua Mãe,\nalcançar as alegrias da vida eterna.\nPor Cristo, nosso Senhor. Amém."},
+{id:"lembrai-vos",t:"Lembrai-vos (Memorare)",c:"Maria",k:"pouco",w:"Atribuída a São Bernardo: confiança total em Maria.",s:"Tradição (séc. XII)",cic:"CIC § 2675",x:"Lembrai-vos, ó piedosíssima Virgem Maria,\nque nunca se ouviu dizer que alguém que tenha recorrido\na vossa proteção, implorado a vossa assistência\ne reclamado o vosso socorro, fosse por vós desamparado.\n\nAnimado, pois, com igual confiança,\na vós recorro, ó Virgem entre todas singular;\ne, gemendo sob o peso dos meus pecados,\nme prostro a vossos pés.\nNão desprezeis as minhas súplicas, ó Mãe do Verbo de Deus,\nmas ouvi-as propícia e dignai-vos atendê-las. Amém."},
+{id:"a-vossa-protecao",t:"À Vossa Proteção (Sub Tuum Praesidium)",c:"Maria",k:"pouco",w:"Uma das orações marianas mais antigas que existem (séc. III).",s:"Tradição antiga (séc. III)",cic:"CIC § 2677",x:"À vossa proteção recorremos, Santa Mãe de Deus.\nNão desprezeis as nossas súplicas em nossas necessidades,\nmas livrai-nos sempre de todos os perigos,\nó Virgem gloriosa e bendita. Amém."},
+{id:"consagracao-maria",t:"Consagração a Nossa Senhora",c:"Maria",k:"conhecida",w:"“Ó Senhora minha, ó minha Mãe…” — muito rezada no Brasil.",s:"Tradição da Igreja",cic:"CIC §§ 971, 2679",x:"Ó Senhora minha, ó minha Mãe,\neu me ofereço todo a vós;\ne em prova da minha devoção para convosco,\nvos consagro neste dia e para sempre\nos meus olhos, os meus ouvidos, a minha boca,\no meu coração e inteiramente todo o meu ser.\n\nE porque assim sou vosso, ó incomparável Mãe,\nguardai-me e defendei-me como coisa e propriedade vossa. Amém."},
+{id:"vinde-espirito",t:"Vinde, Espírito Santo",c:"Espírito Santo",k:"conhecida",w:"Antes de estudar, trabalhar, decidir ou rezar.",s:"Tradição da Igreja",cic:"CIC §§ 2670–2672",x:"Vinde, Espírito Santo,\nenchei os corações dos vossos fiéis\ne acendei neles o fogo do vosso amor.\n\nEnviai o vosso Espírito e tudo será criado.\nE renovareis a face da terra.\n\nOremos: Ó Deus, que instruístes os corações dos vossos fiéis\ncom a luz do Espírito Santo,\nfazei que apreciemos retamente todas as coisas\nsegundo o mesmo Espírito\ne gozemos sempre da sua consolação.\nPor Cristo, nosso Senhor. Amém."},
+{id:"veni-creator",t:"Vinde, Espírito Criador (Veni Creator)",c:"Espírito Santo",k:"pouco",w:"Hino antigo da Igreja, rezado em Pentecostes e ordenações.",s:"Hino tradicional (séc. IX)",cic:"CIC §§ 683–747",x:"Vinde, Espírito Criador,\nvisitai as almas dos vossos\nencheí da graça do alto\nos corações que criastes.\n\nVós que sois chamado Consolador,\ndom do Deus Altíssimo,\nfonte viva, fogo, caridade\ne unção espiritual.\n\nVós, que dais os sete dons,\ndedo da mão de Deus,\nsois a promessa do Pai,\nque inspirais as nossas palavras.\n\nAcendei a luz nos sentidos,\ninfundi o amor nos corações\ne fortalecei, com vosso poder,\na fraqueza do nosso corpo.\n\nAfastai para longe o inimigo\ne dai-nos logo a paz;\nindo à nossa frente como guia,\nevitemos todo o mal.\n\nPor vós conheçamos o Pai\ne também o Filho;\ne em vós, Espírito de ambos,\ncreiamos em todo o tempo. Amém."},
+{id:"alma-cristo",t:"Alma de Cristo (Anima Christi)",c:"Missa e Eucaristia",k:"pouco",w:"Depois da Comunhão e na adoração ao Santíssimo.",s:"Tradição medieval",cic:"CIC §§ 1373–1381",x:"Alma de Cristo, santificai-me.\nCorpo de Cristo, salvai-me.\nSangue de Cristo, inebriai-me.\nÁgua do lado de Cristo, lavai-me.\nPaixão de Cristo, confortai-me.\nÓ bom Jesus, ouvi-me.\nDentro das vossas chagas, escondei-me.\nNão permitais que eu me afaste de vós.\nDo inimigo maligno, defendei-me.\nNa hora da minha morte, chamai-me\ne mandai-me ir para vós,\npara que com os vossos santos vos louve\npelos séculos dos séculos. Amém."},
+{id:"adoro-te",t:"Adoro-vos com Devoção (Adoro Te Devote)",c:"Missa e Eucaristia",k:"pouco",w:"Hino de Santo Tomás de Aquino diante da Eucaristia.",s:"Santo Tomás de Aquino (séc. XIII)",cic:"CIC §§ 1378, 1416",x:"Adoro-vos com devoção, ó Deus escondido,\nque sob estas espécies estais verdadeiramente oculto.\nA vós se submete todo o meu coração,\nporque, ao contemplar-vos, desfalece todo.\n\nA vista, o tato e o gosto em vós se enganam,\nmas só o ouvido crê com segurança.\nCreio em tudo o que disse o Filho de Deus:\nnada é mais verdadeiro do que esta palavra de verdade.\n\nNa Cruz estava oculta só a divindade,\nmas aqui está oculta também a humanidade.\nContudo, crendo e confessando uma e outra,\npeço o que pediu o ladrão arrependido.\n\nJesus, que agora vejo sob véus,\npeço-vos que se cumpra o que tanto desejo:\nque, vendo-vos face a face,\nseja feliz na contemplação da vossa glória. Amém."},
+{id:"gracas-louvores",t:"Graças e Louvores",c:"Missa e Eucaristia",k:"conhecida",w:"Jaculatória diante do Santíssimo Sacramento.",s:"Tradição da Igreja",cic:"CIC § 1378",x:"Graças e louvores se deem a todo o momento\nao Santíssimo e Diviníssimo Sacramento.\n\nGlória ao Pai, e ao Filho, e ao Espírito Santo,\ncomo era no princípio, agora e sempre. Amém."},
+{id:"sao-miguel",t:"Oração a São Miguel Arcanjo",c:"Santos",k:"conhecida",w:"Pedir proteção contra o mal. Composta por Leão XIII.",s:"Papa Leão XIII (1886)",cic:"CIC §§ 328–336",x:"São Miguel Arcanjo, defendei-nos no combate;\nsede o nosso refúgio contra as maldades e ciladas do demônio.\nOrdene-lhe Deus, instantemente o pedimos;\ne vós, príncipe da milícia celeste,\npelo poder de Deus, precipitai no inferno a Satanás\ne a todos os espíritos malignos\nque andam pelo mundo para perder as almas. Amém."},
+{id:"sao-jose",t:"Oração a São José",c:"Santos",k:"conhecida",w:"Ao protetor da Igreja, das famílias e dos trabalhadores.",s:"Tradição da Igreja",cic:"CIC §§ 532, 1655",x:"A vós, São José, recorremos em nossa tribulação\ne, depois de implorar o auxílio de vossa santíssima Esposa,\ncheios de confiança solicitamos também o vosso patrocínio.\n\nPelo amor que vos uniu à Virgem Imaculada, Mãe de Deus,\ne pelo amor paternal que tivestes ao Menino Jesus,\nvos suplicamos humildemente que olheis benigno\npara a herança que Jesus Cristo adquiriu com o seu sangue\ne nos assistais com o vosso poder e auxílio em nossas necessidades.\n\nProtegei, ó guarda providentíssimo da Sagrada Família,\na descendência eleita de Jesus Cristo;\nafastai de nós todo o erro e toda a corrupção;\nassisti-nos propício, ó nosso fortíssimo protetor,\nna luta contra o poder das trevas;\ne, assim como outrora livrastes da morte a vida ameaçada do Menino Jesus,\ndefendei agora a santa Igreja de Deus das ciladas do inimigo\ne de toda a adversidade. Amém."},
+{id:"sao-francisco",t:"Oração de São Francisco",c:"Santos",k:"conhecida",w:"“Senhor, fazei de mim um instrumento da vossa paz.”",s:"Tradição franciscana",cic:"CIC §§ 2304, 2415–2418",x:"Senhor, fazei de mim um instrumento da vossa paz.\nOnde houver ódio, que eu leve o amor;\nonde houver ofensa, que eu leve o perdão;\nonde houver discórdia, que eu leve a união;\nonde houver dúvida, que eu leve a fé;\nonde houver erro, que eu leve a verdade;\nonde houver desespero, que eu leve a esperança;\nonde houver tristeza, que eu leve a alegria;\nonde houver trevas, que eu leve a luz.\n\nÓ Mestre, fazei que eu procure mais consolar que ser consolado,\ncompreender que ser compreendido,\namar que ser amado.\nPois é dando que se recebe,\né perdoando que se é perdoado,\ne é morrendo que se vive para a vida eterna. Amém."},
+{id:"tomai-senhor",t:"Tomai, Senhor (Santo Inácio)",c:"Santos",k:"pouco",w:"Entrega total a Deus, dos Exercícios Espirituais.",s:"Santo Inácio de Loyola",cic:"CIC §§ 2544, 2710",x:"Tomai, Senhor, e recebei\ntoda a minha liberdade,\na minha memória, o meu entendimento\ne toda a minha vontade,\ntudo o que tenho e possuo.\n\nVós mo destes; a vós, Senhor, o restituo.\nTudo é vosso: disponde de tudo, segundo a vossa vontade.\nDai-me apenas o vosso amor e a vossa graça,\nque isso me basta. Amém."},
+{id:"nada-te-perturbe",t:"Nada te Perturbe (Santa Teresa)",c:"Santos",k:"pouco",w:"Para os dias de ansiedade: só Deus basta.",s:"Santa Teresa de Ávila",cic:"CIC §§ 1817, 227",x:"Nada te perturbe,\nnada te espante,\ntudo passa,\nDeus não muda.\n\nA paciência tudo alcança;\nquem a Deus tem, nada lhe falta:\nsó Deus basta."},
+{id:"sao-bento",t:"Oração de São Bento",c:"Santos",k:"pouco",w:"A Cruz Sagrada seja a minha luz.",s:"Tradição beneditina",cic:"CIC § 2157",x:"A Cruz Sagrada seja a minha luz,\nnão seja o dragão o meu guia.\nRetira-te, Satanás!\nNunca me aconselhes coisas vãs.\nÉ mau o que tu me ofereces:\nbebe tu mesmo o teu veneno!\n\nRogai por nós, bem-aventurado São Bento,\npara que sejamos dignos das promessas de Cristo. Amém."},
+{id:"sao-patricio",t:"Oração de São Patrício",c:"Santos",k:"pouco",w:"“Cristo comigo, Cristo diante de mim…” — proteção no caminho.",s:"Tradição irlandesa antiga",cic:"CIC §§ 232–267",x:"Cristo comigo, Cristo diante de mim,\nCristo atrás de mim, Cristo em mim,\nCristo debaixo de mim, Cristo acima de mim,\nCristo à minha direita, Cristo à minha esquerda,\nCristo quando me deito, Cristo quando me sento,\nCristo quando me levanto.\n\nCristo no coração de todo aquele que pensa em mim,\nCristo na boca de todo aquele que fala de mim,\nCristo em todo olho que me vê,\nCristo em todo ouvido que me escuta.\n\nSalvai-me, Senhor, hoje e sempre. Amém."},
+{id:"tarde-te-amei",t:"Tarde Te Amei (Santo Agostinho)",c:"Pouco conhecidas",k:"pouco",w:"O coração inquieto que enfim encontra Deus.",s:"Santo Agostinho, Confissões",cic:"CIC §§ 27–30",x:"Tarde te amei, ó Beleza tão antiga e tão nova,\ntarde te amei!\nE eis que estavas dentro de mim, e eu fora,\ne aí te procurava.\n\nChamaste, gritaste e rompeste a minha surdez;\nbrilhaste, resplandeceste e dissipaste a minha cegueira;\nexalaste o teu perfume, respirei e suspiro por ti;\nprovei-te e tenho fome e sede de ti;\ntocaste-me e ardo em desejo da tua paz."},
+{id:"te-deum",t:"Te Deum — A Vós, ó Deus, Louvamos",c:"Pouco conhecidas",k:"pouco",w:"Grande hino de ação de graças da Igreja (fim do ano, ordenações).",s:"Hino tradicional (séc. IV)",cic:"CIC §§ 2639, 2589",x:"A vós, ó Deus, louvamos; a vós, Senhor, confessamos.\nA vós, eterno Pai, toda a terra venera.\nA vós todos os anjos, a vós os céus e todas as potestades,\na vós os querubins e serafins cantam sem cessar:\nSanto, Santo, Santo, Senhor Deus dos exércitos!\nOs céus e a terra estão cheios da majestade da vossa glória.\n\nA vós louva o coro glorioso dos apóstolos,\na vós o número louvável dos profetas,\na vós o exército resplandecente dos mártires.\nA vós confessa a santa Igreja por toda a terra:\nPai de imensa majestade,\nvosso Filho verdadeiro e único, digno de adoração,\ne o Espírito Santo, Consolador.\n\nVós sois o Rei da glória, ó Cristo;\nvós sois o Filho eterno do Pai.\nNão desprezastes o seio da Virgem para salvar o homem;\nvencido o aguilhão da morte, abristes aos fiéis o Reino dos céus.\n\nSalvai, Senhor, o vosso povo e abençoai a vossa herança;\ngovernai-os e exaltai-os para sempre.\nEm vós, Senhor, esperei: não serei confundido eternamente."},
+{id:"jaculatórias",t:"Jaculatórias para o Dia Todo",c:"Pouco conhecidas",k:"pouco",w:"Orações curtinhas, como flechas, no meio do trabalho.",s:"Tradição da Igreja",cic:"CIC §§ 2666–2668",x:"Senhor Jesus Cristo, Filho de Deus, tende piedade de mim, pecador.\n\nMeu Deus e meu tudo.\n\nJesus, manso e humilde de coração, fazei o meu coração semelhante ao vosso.\n\nDoce Coração de Maria, sede a minha salvação.\n\nSão José, rogai por nós.\n\nTudo por Jesus, nada sem Maria.\n\nSenhor, eu creio, mas aumentai a minha fé. (Mc 9,24)\n\nFicai conosco, Senhor. (Lc 24,29)"},
+{id:"familia",t:"Oração pela Família",c:"Família e vida",k:"conhecida",w:"Pela casa, pelo casamento, pelos filhos e pelos pais.",s:"Tradição da Igreja",cic:"CIC §§ 2204–2206, 1655",x:"Deus, Pai de bondade, que na Sagrada Família\nnos destes o modelo da vida em comum,\nabencoai a nossa família.\n\nGuardai os esposos na fidelidade e no amor,\nos filhos na obediência e na alegria,\ne os pais idosos na saúde e na paz.\n\nAfastai de nossa casa a discórdia e o pecado;\nfazei dela uma igreja doméstica,\nonde se reze, se perdoe e se partilhe o pão.\nPor Cristo, nosso Senhor. Amém."},
+{id:"trabalho",t:"Oração antes do Trabalho",c:"Família e vida",k:"pouco",w:"Oferecer o trabalho do dia, como São José.",s:"Tradição da Igreja",cic:"CIC §§ 901, 2427–2428",x:"Senhor, que quisestes que o vosso Filho\ntrabalhasse com as próprias mãos na oficina de Nazaré,\nabencoai o meu trabalho de hoje.\n\nDai-me paciência nas dificuldades,\nhonestidade em tudo o que fizer\ne caridade com as pessoas que encontrar.\nQue o meu esforço sirva à minha família\ne ao bem de todos. Amém."},
+{id:"defuntos",t:"Pelos Fiéis Defuntos",c:"Defuntos",k:"conhecida",w:"Pelas almas do purgatório e por quem já partiu.",s:"Tradição da Igreja",cic:"CIC §§ 958, 1030–1032",x:"Dai-lhes, Senhor, o descanso eterno,\ne brilhe para eles a vossa luz.\nDescansem em paz. Amém.\n\nDeus de misericórdia, acolhei as almas dos vossos fiéis,\nperdoai-lhes as faltas e conduzi-as à alegria do vosso Reino,\nonde com Maria e todos os santos vos louvaremos para sempre.\nPor Cristo, nosso Senhor. Amém."},
+{id:"de-profundis",t:"Do Fundo do Abismo (Salmo 130)",c:"Defuntos",k:"pouco",w:"Salmo pelos defuntos e nos momentos de aflição.",s:"Sl 130 (129)",cic:"CIC §§ 1030–1032",x:"Do fundo do abismo clamo a vós, Senhor;\nSenhor, ouvi a minha voz.\nEstejam atentos os vossos ouvidos\nà voz da minha súplica.\n\nSe guardardes a lembrança das iniquidades, Senhor,\nSenhor, quem poderá subsistir?\nMas em vós está o perdão,\npara que sejais temido.\n\nEspero no Senhor, a minha alma espera,\ne confio na sua palavra.\nA minha alma espera no Senhor,\nmais do que os guardas pela manhã.\n\nPorque no Senhor está a misericórdia\ne nele há abundante redenção;\ne ele redimirá Israel de todas as suas iniquidades."}
+];
+
+P.push(
+{id:"persignar",t:"Persignar-se",c:"Essenciais",k:"pouco",w:"Três cruzes pequenas: na testa, na boca e no peito — antes do Evangelho.",s:"Tradição da Igreja (livro, p. 11)",cic:"CIC § 2157",x:"Pelo sinal da Santa Cruz,\nlivrai-nos, Deus, nosso Senhor,\ndos nossos inimigos.\nEm nome do Pai, e do Filho, e do Espírito Santo. Amém."},
+{id:"credo-niceno",t:"Credo Niceno-Constantinopolitano",c:"Essenciais",k:"conhecida",w:"A profissão de fé da Missa dominical.",s:"Concílios de Niceia e Constantinopla (livro, p. 14)",cic:"CIC §§ 195–196",x:"Creio em um só Deus, Pai todo-poderoso,\nCriador do céu e da terra, de todas as coisas visíveis e invisíveis.\n\nCreio em um só Senhor, Jesus Cristo,\nFilho unigênito de Deus, nascido do Pai antes de todos os séculos:\nDeus de Deus, Luz da Luz, Deus verdadeiro de Deus verdadeiro;\ngerado, não criado, consubstancial ao Pai.\nPor ele todas as coisas foram criadas.\n\nE por nós, homens, e para nossa salvação,\ndesceu dos céus: e se encarnou pelo Espírito Santo,\nno seio da Virgem Maria, e se fez homem.\nTambém por nós foi crucificado sob Pôncio Pilatos;\npadeceu e foi sepultado. Ressuscitou ao terceiro dia,\nconforme as Escrituras; e subiu aos céus,\nonde está sentado à direita do Pai.\nE de novo há de vir, em sua glória, para julgar os vivos e os mortos;\ne o seu Reino não terá fim.\n\nCreio no Espírito Santo, Senhor que dá a vida,\ne procede do Pai e do Filho; e com o Pai e o Filho\né adorado e glorificado: ele que falou pelos profetas.\n\nCreio na Igreja, una, santa, católica e apostólica.\nProfesso um só Batismo para a remissão dos pecados.\nE espero a ressurreição dos mortos e a vida do mundo que há de vir. Amém."},
+{id:"oracao-manha",t:"Oração da Manhã",c:"Manhã e noite",k:"conhecida",w:"Agradecer o novo dia e pedir a graça de vivê-lo bem.",s:"Tema do livro, p. 20 — texto do app",cic:"CIC §§ 2697–2699",x:"Senhor, eu vos agradeço por este novo dia.\nVós me destes a vida e me conservais nela:\nrecebei o meu coração, os meus pensamentos e as minhas obras.\n\nDai-me a graça de fazer hoje a vossa vontade,\nde amar a quem encontrar pelo caminho\ne de fugir de tudo o que me afasta de vós.\nGuardai a minha família e abençoai o meu trabalho.\nPor Cristo, nosso Senhor. Amém."},
+{id:"oracao-noite",t:"Oração da Noite",c:"Manhã e noite",k:"conhecida",w:"Exame do dia, perdão e entrega do descanso a Deus.",s:"Tema do livro, p. 21 — texto do app",cic:"CIC §§ 2697–2699",x:"Senhor, ao terminar este dia, eu vos agradeço\npor todo o bem que recebi e pude fazer.\nPerdoai as minhas faltas, as palavras e obras\nque não foram segundo o vosso coração.\n\nGuardai-me durante esta noite,\na mim e a todos os que amo,\ne dai-me um descanso tranquilo,\npara amanhã vos servir com alegria. Amém."},
+{id:"jesus-crucificado",t:"Oração a Jesus Crucificado",c:"Missa e Eucaristia",k:"pouco",w:"“Eis-me aqui, ó bom e dulcíssimo Jesus…” — depois da Comunhão.",s:"Tradição da Igreja (livro, p. 34)",cic:"CIC §§ 1380, 2710",x:"Eis-me aqui, ó bom e dulcíssimo Jesus,\nprostrado diante de vós.\nCom o maior fervor vos peço e suplico\nque graveis no meu coração\nsentimentos vivos de fé, esperança e caridade,\nverdadeiro arrependimento dos meus pecados\ne firmíssimo propósito de me emendar.\n\nEnquanto com grande afeto e dor\nconsidero as vossas cinco chagas,\ntendo diante dos olhos o que de vós disse\no profeta Davi: “Transpassaram as minhas mãos e os meus pés\ne contaram todos os meus ossos.” Amém."},
+{id:"alma-redentor",t:"Ó Santa Mãe do Redentor (Alma Redemptoris)",c:"Maria",k:"pouco",w:"Antífona mariana do Advento até a Apresentação do Senhor.",s:"Antífona tradicional (livro, p. 74)",cic:"CIC §§ 971, 2678",x:"Ó Santa Mãe do Redentor,\nporta do céu sempre aberta, estrela do mar,\nsocorrei o povo que cai e quer levantar-se.\n\nVós que gerastes, com admiração da natureza,\no vosso santo Criador,\nVirgem antes e depois do parto,\nrecebendo aquela saudação da boca de Gabriel,\ntende piedade de nós, pecadores."},
+{id:"ave-rainha-ceus",t:"Salve, Rainha do Céu (Ave Regina Caelorum)",c:"Maria",k:"pouco",w:"Antífona mariana da Quaresma.",s:"Antífona tradicional (livro, p. 74)",cic:"CIC §§ 971, 2678",x:"Salve, Rainha do céu, salve, Senhora dos anjos;\nsalve, raiz, salve, porta, de onde nasceu a Luz do mundo.\n\nAlegrai-vos, Virgem gloriosa, bela entre todas;\nsalve, ó formosíssima, e rogai por nós a Cristo."},
+{id:"consagracao-aparecida",t:"Consagração a Nossa Senhora Aparecida",c:"Maria",k:"conhecida",w:"À Padroeira do Brasil, com confiança de filho.",s:"Tradição brasileira (livro, p. 52)",cic:"CIC §§ 971, 2679",x:"Ó Maria Santíssima, pelos méritos de Nosso Senhor Jesus Cristo,\nem vossa querida imagem de Aparecida,\nvos dignastes espalhar inúmeros benefícios sobre todo o Brasil.\n\nEu, embora indigno de pertencer ao número dos vossos filhos e filhas,\nmas desejoso de participar dos benefícios de vossa misericórdia,\nprostrado a vossos pés, vos consagro o meu entendimento,\npara que sempre pense no amor que mereceis;\nvos consagro a minha língua, para que sempre vos louve e propague a vossa devoção;\nvos consagro o meu coração, para que, depois de Deus, vos ame sobre todas as coisas.\n\nRecebei-me, ó Rainha incomparável, vós que o Cristo crucificado deu por Mãe,\nno número dos vossos filhos e filhas; acolhei-me debaixo de vossa proteção;\nsocorrei-me em todas as minhas necessidades espirituais e temporais,\ne sobretudo na hora da minha morte. Amém."},
+{id:"misterios-rosario",t:"Mistérios do Santo Rosário",c:"Maria",k:"conhecida",w:"Gozosos, luminosos, dolorosos e gloriosos — com os dias de cada um.",s:"Tradição da Igreja (livro, pp. 59–68)",cic:"CIC §§ 2678, 2708",x:"MISTÉRIOS GOZOSOS — segunda-feira e sábado\n1. A Anunciação do Anjo a Maria\n2. A Visitação de Maria a Santa Isabel\n3. O Nascimento de Jesus em Belém\n4. A Apresentação de Jesus no Templo\n5. A Perda e o Encontro de Jesus no Templo\n\nMISTÉRIOS LUMINOSOS — quinta-feira\n1. O Batismo de Jesus no Jordão\n2. As Bodas de Caná\n3. O Anúncio do Reino de Deus\n4. A Transfiguração de Jesus\n5. A Instituição da Eucaristia\n\nMISTÉRIOS DOLOROSOS — terça e sexta-feira\n1. A Agonia de Jesus no Horto\n2. A Flagelação de Jesus\n3. A Coroação de Espinhos\n4. Jesus carrega a Cruz\n5. A Crucificação e Morte de Jesus\n\nMISTÉRIOS GLORIOSOS — quarta-feira e domingo\n1. A Ressurreição de Jesus\n2. A Ascensão de Jesus ao Céu\n3. A Vinda do Espírito Santo\n4. A Assunção de Maria ao Céu\n5. A Coroação de Maria como Rainha do Céu e da Terra"},
+{id:"ladainha-ns",t:"Ladainha de Nossa Senhora",c:"Maria",k:"pouco",w:"A ladainha lauretana, no fim do Terço.",s:"Tradição da Igreja (livro, p. 69)",cic:"CIC §§ 971, 2678",x:"Senhor, tende piedade de nós. Cristo, tende piedade de nós.\nSenhor, tende piedade de nós. Cristo, ouvi-nos. Cristo, atendei-nos.\n\nDeus Pai do céu, tende piedade de nós.\nDeus Filho, Redentor do mundo, tende piedade de nós.\nDeus Espírito Santo, tende piedade de nós.\nSantíssima Trindade, que sois um só Deus, tende piedade de nós.\n\nSanta Maria, rogai por nós.\nSanta Mãe de Deus, rogai por nós.\nSanta Virgem das virgens, rogai por nós.\nMãe de Cristo, rogai por nós.\nMãe da Igreja, rogai por nós.\nMãe da misericórdia, rogai por nós.\nMãe da graça divina, rogai por nós.\nMãe da esperança, rogai por nós.\nMãe puríssima, rogai por nós.\nMãe castíssima, rogai por nós.\nMãe sempre virgem, rogai por nós.\nMãe imaculada, rogai por nós.\nMãe amável, rogai por nós.\nMãe admirável, rogai por nós.\nMãe do bom conselho, rogai por nós.\nMãe do Criador, rogai por nós.\nMãe do Salvador, rogai por nós.\nVirgem prudentíssima, rogai por nós.\nVirgem venerável, rogai por nós.\nVirgem louvável, rogai por nós.\nVirgem poderosa, rogai por nós.\nVirgem clemente, rogai por nós.\nVirgem fiel, rogai por nós.\nEspelho de justiça, rogai por nós.\nSede de sabedoria, rogai por nós.\nCausa da nossa alegria, rogai por nós.\nVaso espiritual, rogai por nós.\nVaso honorífico, rogai por nós.\nVaso insigne de devoção, rogai por nós.\nRosa mística, rogai por nós.\nTorre de Davi, rogai por nós.\nTorre de marfim, rogai por nós.\nCasa de ouro, rogai por nós.\nArca da aliança, rogai por nós.\nPorta do céu, rogai por nós.\nEstrela da manhã, rogai por nós.\nSaúde dos enfermos, rogai por nós.\nRefúgio dos pecadores, rogai por nós.\nConsoladora dos aflitos, rogai por nós.\nAuxílio dos cristãos, rogai por nós.\nRainha dos anjos, rogai por nós.\nRainha dos patriarcas, rogai por nós.\nRainha dos profetas, rogai por nós.\nRainha dos apóstolos, rogai por nós.\nRainha dos mártires, rogai por nós.\nRainha dos confessores, rogai por nós.\nRainha das virgens, rogai por nós.\nRainha de todos os santos, rogai por nós.\nRainha concebida sem pecado original, rogai por nós.\nRainha elevada ao céu, rogai por nós.\nRainha do santíssimo Rosário, rogai por nós.\nRainha da família, rogai por nós.\nRainha da paz, rogai por nós.\n\nCordeiro de Deus, que tirais o pecado do mundo, perdoai-nos, Senhor.\nCordeiro de Deus, que tirais o pecado do mundo, ouvi-nos, Senhor.\nCordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós.\n\nRogai por nós, Santa Mãe de Deus,\npara que sejamos dignos das promessas de Cristo."},
+{id:"santa-teresinha",t:"Oração de Santa Teresinha",c:"Santos",k:"conhecida",w:"A pequena via: confiar como criança nos braços do Pai. (Não está no livro.)",s:"Santa Teresa do Menino Jesus",cic:"CIC §§ 2708, 2013",x:"Ó Jesus, meu amor, minha vocação é o amor.\nNo coração da Igreja, minha Mãe, eu serei o amor,\ne assim serei tudo.\n\nQuero passar o meu céu fazendo o bem na terra.\nDai-me a graça de vos amar cada vez mais\ne de fazer-vos amar por todos os que encontro. Amém."},
+{id:"sagrado-coracao",t:"Consagração ao Sagrado Coração de Jesus",c:"Família e vida",k:"conhecida",w:"Entregar a si e à família ao Coração de Jesus. (Não está no livro.)",s:"Tradição da Igreja",cic:"CIC §§ 478, 1655",x:"Ó Coração de Jesus, cheio de amor e de misericórdia,\na vós me consagro inteiramente.\nRecebei a minha vida, a minha família e o meu trabalho;\nguardai-nos no vosso amor\ne fazei de nossa casa um lugar de paz, perdão e oração.\n\nJesus, manso e humilde de coração,\nfazei o meu coração semelhante ao vosso. Amém."},
+{id:"mandamentos",t:"Os Dez Mandamentos",c:"Fé e vida cristã",k:"conhecida",w:"A Lei de Deus dada a Moisés (Ex 20; Dt 5).",s:"Segunda parte do livro, p. 105",cic:"CIC §§ 2052–2557",x:"1. Amar a Deus sobre todas as coisas.\n2. Não tomar o nome de Deus em vão.\n3. Guardar os domingos e festas de guarda.\n4. Honrar pai e mãe.\n5. Não matar.\n6. Não pecar contra a castidade.\n7. Não furtar.\n8. Não levantar falso testemunho.\n9. Não desejar a mulher do próximo.\n10. Não cobiçar as coisas alheias."},
+{id:"preceitos",t:"Preceitos da Igreja",c:"Fé e vida cristã",k:"pouco",w:"O mínimo da vida de fé de um católico.",s:"Segunda parte do livro, p. 106",cic:"CIC §§ 2041–2043",x:"1. Participar da Missa inteira nos domingos e festas de guarda, e abster-se de trabalhos que impeçam a santificação desses dias.\n2. Confessar-se ao menos uma vez por ano.\n3. Receber o sacramento da Eucaristia ao menos pela Páscoa da Ressurreição.\n4. Guardar os dias de jejum e abstinência estabelecidos pela Igreja.\n5. Ajudar a Igreja em suas necessidades, segundo as próprias possibilidades."},
+{id:"sacramentos",t:"Os Sete Sacramentos",c:"Fé e vida cristã",k:"conhecida",w:"Sinais eficazes da graça, instituídos por Cristo.",s:"Segunda parte do livro, p. 106",cic:"CIC §§ 1113–1134",x:"SACRAMENTOS DA INICIAÇÃO CRISTÃ\n1. Batismo — nascemos para a vida de Deus.\n2. Confirmação (Crisma) — recebemos a força do Espírito Santo.\n3. Eucaristia — comungamos o Corpo e o Sangue de Cristo.\n\nSACRAMENTOS DE CURA\n4. Penitência (Confissão) — o perdão dos pecados.\n5. Unção dos Enfermos — força e consolo na doença.\n\nSACRAMENTOS A SERVIÇO DA COMUNHÃO\n6. Ordem — bispos, padres e diáconos a serviço do povo de Deus.\n7. Matrimônio — a aliança de amor entre o homem e a mulher."},
+{id:"dons-frutos",t:"Dons e Frutos do Espírito Santo",c:"Fé e vida cristã",k:"pouco",w:"Sete dons para viver guiado pelo Espírito; doze frutos na vida.",s:"Segunda parte do livro, pp. 107–108",cic:"CIC §§ 1830–1832",x:"OS SETE DONS (Is 11,2-3)\nSabedoria, Entendimento, Conselho, Fortaleza,\nCiência, Piedade e Temor de Deus.\n\nOS DOZE FRUTOS (Gl 5,22-23)\nCaridade, Alegria, Paz, Paciência, Longanimidade,\nBondade, Benignidade, Mansidão, Fidelidade,\nModéstia, Continência e Castidade."},
+{id:"virtudes",t:"Virtudes Teologais e Cardeais",c:"Fé e vida cristã",k:"pouco",w:"Fé, esperança e caridade; prudência, justiça, fortaleza e temperança.",s:"Segunda parte do livro, pp. 108–109",cic:"CIC §§ 1803–1829",x:"VIRTUDES TEOLOGAIS — vêm de Deus e nos unem a Ele\nFé: crer em Deus e em tudo o que Ele revelou.\nEsperança: confiar nas promessas de Deus e na vida eterna.\nCaridade: amar a Deus sobre tudo e ao próximo como a si mesmo.\n\nVIRTUDES CARDEAIS — sustentam a vida moral\nPrudência: discernir o bem e escolher os meios certos.\nJustiça: dar a cada um o que lhe é devido.\nFortaleza: firmeza nas dificuldades pelo bem.\nTemperança: equilíbrio no uso dos bens criados."},
+{id:"obras-misericordia",t:"Obras de Misericórdia",c:"Fé e vida cristã",k:"conhecida",w:"Corporais e espirituais: o amor ao próximo em obras (Mt 25).",s:"Segunda parte do livro, pp. 116–117",cic:"CIC § 2447",x:"CORPORAIS\n1. Dar de comer a quem tem fome.\n2. Dar de beber a quem tem sede.\n3. Vestir os nus.\n4. Acolher os peregrinos.\n5. Assistir os enfermos.\n6. Visitar os presos.\n7. Enterrar os mortos.\n\nESPIRITUAIS\n1. Aconselhar os duvidosos.\n2. Ensinar os ignorantes.\n3. Corrigir os que erram.\n4. Consolar os aflitos.\n5. Perdoar as ofensas.\n6. Suportar com paciência as fraquezas do próximo.\n7. Rezar a Deus pelos vivos e pelos defuntos."},
+{id:"bem-aventurancas",t:"As Bem-Aventuranças",c:"Fé e vida cristã",k:"conhecida",w:"O Sermão da Montanha: o retrato de Jesus e do cristão (Mt 5).",s:"Segunda parte do livro, pp. 113–114",cic:"CIC §§ 1716–1729",x:"Bem-aventurados os pobres em espírito,\nporque deles é o Reino dos céus.\nBem-aventurados os que choram,\nporque serão consolados.\nBem-aventurados os mansos,\nporque possuirão a terra.\nBem-aventurados os que têm fome e sede de justiça,\nporque serão saciados.\nBem-aventurados os misericordiosos,\nporque alcançarão misericórdia.\nBem-aventurados os puros de coração,\nporque verão a Deus.\nBem-aventurados os pacificadores,\nporque serão chamados filhos de Deus.\nBem-aventurados os perseguidos por causa da justiça,\nporque deles é o Reino dos céus."},
+{id:"pecados-capitais",t:"Pecados Capitais e Boa Confissão",c:"Fé e vida cristã",k:"pouco",w:"As raízes dos pecados — e como se confessar bem.",s:"Segunda parte do livro, pp. 109–111",cic:"CIC §§ 1866, 1450–1460",x:"OS SETE PECADOS CAPITAIS\nSoberba, Avareza, Luxúria, Ira, Gula, Inveja e Preguiça.\nChamam-se capitais porque deles nascem muitos outros pecados.\n\nPARA UMA BOA CONFISSÃO\n1. Exame de consciência.\n2. Dor dos pecados (contrição).\n3. Propósito firme de não mais pecar.\n4. Confissão sincera ao padre.\n5. Cumprir a penitência recebida."},
+{id:"ultimas-realidades",t:"Últimas Realidades: Morte, Juízo, Céu e Inferno",c:"Fé e vida cristã",k:"pouco",w:"Para onde caminhamos: a esperança cristã.",s:"Segunda parte do livro, p. 112",cic:"CIC §§ 988–1065",x:"MORTE — o fim da peregrinação terrena; a alma se separa do corpo.\n\nJUÍZO PARTICULAR — cada um recebe, na sua alma imortal,\na retribuição eterna conforme a sua fé e as suas obras.\n\nCÉU — a vida perfeita com a Santíssima Trindade,\ncomunhão de vida e de amor com Deus, Maria, os anjos e os santos.\n\nPURGATÓRIO — a purificação final dos que morrem na graça de Deus,\nmas ainda não estão totalmente purificados.\n\nINFERNO — a separação eterna de Deus,\nconsequência da recusa livre e definitiva do seu amor.\n\nJUÍZO FINAL — Cristo virá em glória e todos ressuscitarão."}
+);
+
+
+P.push(
+{id:"ato-arrependimento",t:"Ato de Arrependimento",c:"Essenciais",k:"conhecida",w:"Pedir perdão a Deus com coração contrito.",s:"Tradição da Igreja (livro, p. 18)",cic:"CIC §§ 1451–1453",x:"Meu Deus, porque sois infinitamente bom\ne vos amo de todo o coração,\npesa-me ter-vos ofendido.\n\nProponho firmemente, com o auxílio da vossa graça,\nemendar-me e nunca mais vos ofender.\nPeço e espero o perdão das minhas culpas,\npela vossa infinita misericórdia. Amém."},
+{id:"ato-oferecimento",t:"Ato de Oferecimento",c:"Essenciais",k:"pouco",w:"Oferecer a Deus pensamentos, palavras e obras.",s:"Tradição da Igreja (livro, p. 19)",cic:"CIC §§ 901, 2710",x:"Senhor meu Deus, eu vos ofereço\nos meus pensamentos, palavras e obras,\npara que sejam todos segundo a vossa santa vontade.\n\nAceitai, Senhor, esta oferta do meu coração\ne fazei que eu vos sirva em tudo,\nhoje e sempre. Amém."},
+{id:"santo-ambrosio",t:"Preparação para a Missa (Santo Ambrósio)",c:"Missa e Eucaristia",k:"pouco",w:"Antes da Missa: preparar o coração para o altar.",s:"Atribuída a Santo Ambrósio (livro, p. 26)",cic:"CIC §§ 1385–1389",x:"Ó sumo Sacerdote e verdadeiro Pontífice, Jesus Cristo,\nque vos oferecestes a Deus Pai como vítima pura e imaculada\nno altar da Cruz por nós, pecadores,\nconcedei-me, vosso servo indigno,\nque eu me aproxime do vosso altar com coração puro,\ncom temor e tremor, com contrição e devoção.\n\nFazei que o meu coração arda de amor por vós\ne que a minha alma tenha fome e sede de vós,\nPão vivo descido do céu.\nPurificai-me de toda a mancha do pecado,\npara que eu receba dignamente o vosso Corpo e Sangue\npara a vida eterna. Amém."},
+{id:"sao-tomas-antes",t:"Antes da Comunhão (São Tomás de Aquino)",c:"Missa e Eucaristia",k:"pouco",w:"“Deus todo-poderoso e eterno, eis que me aproximo…”",s:"São Tomás de Aquino (livro, p. 28)",cic:"CIC §§ 1385–1389",x:"Deus todo-poderoso e eterno,\neis que me aproximo do sacramento do vosso Filho unigênito,\nnosso Senhor Jesus Cristo.\nAproximo-me como enfermo ao médico da vida,\ncomo impuro à fonte da misericórdia,\ncomo cego à luz da eterna claridade,\ncomo pobre e necessitado ao Senhor do céu e da terra.\n\nPeço, pois, à imensidade da vossa bondade\nque vos digneis curar a minha enfermidade,\nlavar a minha impureza, iluminar a minha cegueira,\nenriquecer a minha pobreza e vestir a minha nudez,\npara que eu receba o Pão dos anjos,\no Rei dos reis e Senhor dos senhores,\ncom tanta reverência e humildade,\ncom tanta contrição e devoção,\ncom tanta pureza e fé,\nque me seja proveitoso para a salvação da alma. Amém."},
+{id:"atos-antes-comunhao",t:"Atos Breves antes da Comunhão",c:"Missa e Eucaristia",k:"conhecida",w:"Fé, esperança, caridade e humildade antes de comungar.",s:"Tradição da Igreja (livro, p. 29)",cic:"CIC §§ 1385–1389",x:"Senhor, eu creio que estais verdadeiramente presente\nno Santíssimo Sacramento.\n\nSenhor, eu espero em vós e na vossa misericórdia.\n\nSenhor, eu vos amo de todo o coração.\n\nSenhor, eu não sou digno de que entreis em minha morada,\nmas dizei uma palavra e serei salvo.\n\nVinde, Senhor Jesus!"},
+{id:"atos-depois-comunhao",t:"Atos Breves depois da Comunhão",c:"Missa e Eucaristia",k:"conhecida",w:"Ação de graças e entrega depois de comungar.",s:"Tradição da Igreja (livro, p. 32)",cic:"CIC §§ 1380, 1416",x:"Obrigado, Senhor, porque viestes ao meu coração.\nFicai comigo e não vos afasteis de mim.\n\nEu vos adoro, meu Jesus, presente em mim.\nEu vos amo e vos entrego a minha vida.\n\nGuardai-me no vosso amor\ne fazei-me instrumento da vossa paz. Amém."},
+{id:"sao-tomas-depois",t:"Depois da Missa (São Tomás de Aquino)",c:"Missa e Eucaristia",k:"pouco",w:"Ação de graças depois da Comunhão.",s:"São Tomás de Aquino (livro, p. 34)",cic:"CIC §§ 1380, 1416",x:"Graças vos dou, Senhor santo, Pai todo-poderoso, Deus eterno,\nque a mim, pecador indigno, sem mérito algum da minha parte,\nme saciastes com o Corpo e o Sangue preciosos do vosso Filho,\nnosso Senhor Jesus Cristo.\n\nPeço-vos que esta santa Comunhão\nnão seja para mim causa de condenação,\nmas intercessão salutar para o perdão.\nSeja armadura de fé e escudo de boa vontade,\nlibertação dos meus vícios, destruição dos maus desejos,\naumento de caridade, paciência, humildade e obediência\ne de todas as virtudes;\ndefesa firme contra as ciladas dos inimigos,\ncalma perfeita dos impulsos da carne e do espírito,\nunião firme convosco, Deus único e verdadeiro,\ne feliz consumação da minha vida.\n\nE peço-vos que me conduzais, pecador,\nao banquete inefável onde vós, com vosso Filho e o Espírito Santo,\nsois para os vossos santos luz verdadeira, saciedade plena,\ngozo eterno, alegria consumada e felicidade perfeita.\nPor Cristo, nosso Senhor. Amém."},
+{id:"ladainha-santos",t:"Ladainha de Todos os Santos",c:"Santos",k:"pouco",w:"A grande ladainha da Vigília Pascal e das ordenações.",s:"Tradição da Igreja (livro, p. 39)",cic:"CIC §§ 954–957, 2683",x:"Senhor, tende piedade de nós. Cristo, tende piedade de nós.\nSenhor, tende piedade de nós.\n\nSanta Maria, Mãe de Deus, rogai por nós.\nSão Miguel, rogai por nós.\nSantos Anjos de Deus, rogai por nós.\nSão João Batista, rogai por nós.\nSão José, rogai por nós.\nSantos Pedro e Paulo, rogai por nós.\nSanto André, rogai por nós.\nSão João, rogai por nós.\nSanta Maria Madalena, rogai por nós.\nSanto Estêvão, rogai por nós.\nSanto Inácio de Antioquia, rogai por nós.\nSão Lourenço, rogai por nós.\nSanta Perpétua e Santa Felicidade, rogai por nós.\nSanta Inês, rogai por nós.\nSão Gregório, rogai por nós.\nSanto Agostinho, rogai por nós.\nSanto Atanásio, rogai por nós.\nSão Basílio, rogai por nós.\nSão Martinho, rogai por nós.\nSão Bento, rogai por nós.\nSão Francisco e São Domingos, rogai por nós.\nSão Francisco Xavier, rogai por nós.\nSão João Maria Vianney, rogai por nós.\nSanta Catarina de Sena, rogai por nós.\nSanta Teresa de Jesus, rogai por nós.\nTodos os santos e santas de Deus, rogai por nós.\n\nSede-nos propício, livrai-nos, Senhor.\nDe todo o mal, livrai-nos, Senhor.\nDe todo o pecado, livrai-nos, Senhor.\nDa morte eterna, livrai-nos, Senhor.\nPela vossa encarnação, livrai-nos, Senhor.\nPela vossa morte e ressurreição, livrai-nos, Senhor.\nPela efusão do Espírito Santo, livrai-nos, Senhor.\n\nNós, pecadores, vos pedimos: ouvi-nos, Senhor.\nPara que governeis e conserveis a vossa santa Igreja: ouvi-nos, Senhor.\nPara que conserveis o Papa e todos os ministros da Igreja: ouvi-nos, Senhor.\nPara que deis paz e unidade a todos os povos: ouvi-nos, Senhor.\nPara que vos digneis conduzir-nos à verdadeira penitência: ouvi-nos, Senhor.\nJesus, Filho de Deus vivo: ouvi-nos, Senhor.\n\nCristo, ouvi-nos. Cristo, atendei-nos."},
+{id:"agradecimento-terco",t:"Agradecimento no Final do Terço",c:"Maria",k:"conhecida",w:"“Infinitas graças vos damos, soberana Rainha…”",s:"Tradição brasileira (livro, p. 68)",cic:"CIC §§ 971, 2678",x:"Infinitas graças vos damos, soberana Rainha,\npelos benefícios que todos os dias recebemos de vossas mãos liberais.\nDignai-vos agora e para sempre tomar-nos debaixo do vosso poderoso amparo\ne, para mais vos obrigar, vos saudamos com a Salve Rainha."}
+);
+
+
+P.push(
+{id:"pela-igreja-patria",t:"Pela Igreja, pela Pátria, pelo Clero e pelo Povo",c:"Intenções da Igreja",k:"pouco",w:"Interceder pela Igreja e pelo Brasil.",s:"Tema do livro, p. 42 — texto do app",cic:"CIC §§ 871–873, 2239–2240",x:"Deus, Pai de misericórdia, olhai pela vossa Igreja:\nguardai-a na fé, na unidade e na caridade.\nAbençoai o Papa, os bispos, os padres e os diáconos,\npara que sirvam o vosso povo com coração de pastor.\n\nAbençoai a nossa pátria e todos os que nela vivem:\ndai justiça aos governantes, paz às famílias,\ntrabalho a quem procura e consolo a quem sofre.\nFazei de nós um povo que vos louva com a vida. Amém."},
+{id:"pelo-papa",t:"Oração pelo Papa",c:"Intenções da Igreja",k:"conhecida",w:"“Oremos pelo nosso Pontífice…” — oração tradicional da Igreja.",s:"Tradição da Igreja (livro, p. 43)",cic:"CIC §§ 880–887",x:"Oremos pelo nosso Pontífice.\nO Senhor o conserve, lhe dê vida e o faça feliz na terra\ne não o entregue às mãos dos seus inimigos.\n\nDeus, pastor e guia de todos os fiéis,\nolhai com bondade para o vosso servo, o nosso Papa,\na quem constituístes pastor da vossa Igreja;\ndai-lhe a graça de edificar, com a palavra e o exemplo,\no povo que lhe foi confiado,\npara que chegue, com o rebanho a ele entregue,\nà vida eterna. Por Cristo, nosso Senhor. Amém."},
+{id:"pelas-missoes",t:"Oração pelas Missões",c:"Intenções da Igreja",k:"pouco",w:"Para que o Evangelho chegue a todos os povos.",s:"Tema do livro, p. 44 — texto do app (cf. Mt 28,19)",cic:"CIC §§ 849–856",x:"Senhor Jesus, que enviastes os apóstolos a todas as nações,\nabençoai os missionários e missionárias do mundo inteiro.\nDai-lhes coragem, saúde e alegria no anúncio do Evangelho\ne abri os corações de quem ainda não vos conhece.\n\nFazei também de mim um missionário onde vivo:\nna família, no trabalho e entre os amigos,\ncom a palavra e, sobretudo, com o exemplo. Amém."},
+{id:"pelas-vocacoes",t:"Pelas Vocações Sacerdotais, Religiosas e Laicais",c:"Intenções da Igreja",k:"conhecida",w:"“A messe é grande, mas os operários são poucos” (Mt 9,37-38).",s:"Tema do livro, p. 45 — texto do app",cic:"CIC §§ 1577–1578, 2232–2233",x:"Senhor da messe, que chamais quem quereis,\ndespertai no coração dos jovens o desejo de vos seguir.\nSuscitai sacerdotes santos, religiosos e religiosas fiéis\ne leigos comprometidos com o vosso Reino.\n\nDai às famílias a graça de acolher e apoiar as vocações\ne a cada chamado a coragem de responder:\n“Eis-me aqui, Senhor, enviai-me.” Amém."},
+{id:"pelos-leigos",t:"Pelos Leigos e Leigas",c:"Intenções da Igreja",k:"pouco",w:"A vocação dos leigos: santificar o mundo por dentro.",s:"Tema do livro, p. 46 — texto do app",cic:"CIC §§ 897–913",x:"Senhor, que pelo Batismo nos fizestes\nsacerdotes, profetas e reis,\ndai aos leigos e leigas a graça de viver a fé\nna família, no trabalho e na sociedade.\n\nQue sejamos sal da terra e luz do mundo,\ntestemunhas do Evangelho onde os padres não chegam,\ne construtores de um mundo mais justo e fraterno. Amém."},
+{id:"dizimista",t:"Oração do Dizimista",c:"Intenções da Igreja",k:"pouco",w:"Partilhar com alegria: “Deus ama quem dá com alegria” (2Cor 9,7).",s:"Tema do livro, p. 47 — texto do app",cic:"CIC §§ 2043, 2443–2449",x:"Senhor, tudo o que tenho recebi de vós.\nCom alegria vos devolvo uma parte dos meus bens,\npara o sustento da vossa Igreja e o socorro dos pobres.\n\nAbençoai o meu trabalho e a minha família,\ndai-me um coração generoso e desapegado\ne ensinai-me a confiar na vossa providência,\nhoje e sempre. Amém."},
+{id:"unidade-cristaos",t:"Pela Unidade dos Cristãos",c:"Intenções da Igreja",k:"conhecida",w:"“Que todos sejam um” (Jo 17,21) — a oração de Jesus.",s:"Tema do livro, p. 48 — texto do app",cic:"CIC §§ 817–822",x:"Senhor Jesus, que na véspera da vossa Paixão\norastes para que todos os vossos discípulos fossem um,\nconcedei-nos a graça da unidade.\n\nCurai as feridas das divisões entre os cristãos,\ndai-nos humildade para reconhecer os nossos erros\ne caridade para caminharmos juntos,\naté que haja um só rebanho e um só Pastor. Amém."},
+{id:"sao-paulo-arquidiocese",t:"A São Paulo pela Arquidiocese de São Paulo",c:"Intenções da Igreja",k:"pouco",w:"Ao apóstolo das nações, pela Igreja de São Paulo.",s:"Tema do livro, p. 49 — texto do app",cic:"CIC §§ 857–865",x:"São Paulo apóstolo, que anunciastes Cristo às nações\ncom coragem e sem medo,\nrogai pela Arquidiocese de São Paulo:\npelo arcebispo, pelos padres, diáconos, religiosos e leigos.\n\nAlcançai-nos o ardor missionário\npara anunciar o Evangelho nesta grande cidade,\ncom atenção especial aos pobres e aos que estão longe de Deus. Amém."},
+{id:"saudacao-mariano-trinitaria",t:"Saudação Mariano-Trinitária",c:"Maria",k:"pouco",w:"Saudar Maria louvando a Santíssima Trindade.",s:"Tema do livro, p. 54 — texto do app",cic:"CIC §§ 2675, 2589",x:"Ave Maria, cheia de graça, o Senhor é convosco.\nBendita sois vós entre as mulheres\ne bendito é o fruto do vosso ventre, Jesus.\n\nGlória ao Pai, que vos escolheu por filha;\nglória ao Filho, que vos tomou por Mãe;\nglória ao Espírito Santo, que vos fez sua Esposa.\n\nSanta Maria, Mãe de Deus, rogai por nós, pecadores,\nagora e na hora de nossa morte. Amém."},
+{id:"ns-trabalho",t:"Nossa Senhora do Trabalho",c:"Maria",k:"pouco",w:"Maria, que viveu do trabalho em Nazaré, acompanha o nosso.",s:"Tema do livro, p. 55 — texto do app",cic:"CIC §§ 971, 2427–2428",x:"Ó Maria, que em Nazaré vivestes do trabalho simples\nao lado de José e de Jesus,\nolhai pelo meu trabalho de cada dia.\n\nDai-me força, paciência e honestidade;\nguardai-me dos perigos e das injustiças\ne fazei que o fruto do meu esforço\nsustente a minha família com dignidade. Amém."},
+{id:"desempregados",t:"Dos Desempregados a Nossa Senhora",c:"Maria",k:"pouco",w:"Pedir a Maria um trabalho digno, sem perder a esperança.",s:"Tema do livro, p. 56 — texto do app",cic:"CIC §§ 971, 2433–2434",x:"Ó Nossa Senhora, Mãe dos que sofrem,\nvedes a minha aflição: estou sem trabalho\ne a minha família precisa do pão de cada dia.\n\nIntercedei por mim junto ao vosso Filho,\nabri uma porta de trabalho digno e honesto\ne não permitais que eu perca a fé nem a esperança.\nEnquanto espero, dai-me serenidade e confiança. Amém."},
+{id:"ns-do-o",t:"Nossa Senhora do Ó",c:"Maria",k:"pouco",w:"Maria grávida de Jesus: a espera do Advento.",s:"Tema do livro, p. 57 — texto do app",cic:"CIC §§ 484–494, 2678",x:"Ó Maria, que trouxestes no ventre o Salvador,\nensinai-me a esperar com fé e alegria.\nComo vós aguardastes o nascimento de Jesus,\nque eu prepare o meu coração para recebê-lo.\n\nAbençoai as mães que esperam um filho\ne guardai a vida que nasce,\ndom precioso de Deus. Amém."},
+{id:"antifonas-o",t:"Antífonas do Ó (17 a 23 de dezembro)",c:"Maria",k:"pouco",w:"As sete antífonas antigas do Advento: “Ó Sabedoria… vinde!”",s:"Tradição antiga da Igreja (livro, p. 72)",cic:"CIC §§ 522–524, 2678",x:"17/12 — Ó Sabedoria, que saístes da boca do Altíssimo,\nvinde ensinar-nos o caminho da prudência.\n\n18/12 — Ó Adonai, guia da casa de Israel,\nvinde libertar-nos com o vosso braço poderoso.\n\n19/12 — Ó Raiz de Jessé, sinal para os povos,\nvinde libertar-nos, não tardeis.\n\n20/12 — Ó Chave de Davi, que abris e ninguém fecha,\nvinde tirar do cárcere o prisioneiro.\n\n21/12 — Ó Sol Nascente, esplendor da luz eterna,\nvinde iluminar os que jazem nas trevas.\n\n22/12 — Ó Rei das nações, pedra angular da Igreja,\nvinde salvar o homem que formastes do barro.\n\n23/12 — Ó Emanuel, nosso Rei e Legislador,\nesperança das nações e seu Salvador: vinde salvar-nos, Senhor nosso Deus."},
+{id:"anchieta",t:"São José de Anchieta",c:"Santos",k:"pouco",w:"Apóstolo do Brasil: evangelizou com a palavra, o teatro e a poesia.",s:"Tema do livro, p. 77 — texto do app",cic:"CIC §§ 954–957, 2683",x:"São José de Anchieta, apóstolo do Brasil,\nque anunciastes Cristo aos povos desta terra\ncom paciência, coragem e amor,\nrogai por nós.\n\nAlcançai-nos o ardor de evangelizar\ncom criatividade e respeito por cada pessoa,\ne a graça de amar a Deus sobre todas as coisas. Amém."},
+{id:"frei-galvao",t:"Santo Antônio de Sant'Ana Galvão",c:"Santos",k:"pouco",w:"O primeiro santo nascido no Brasil, homem de paz e caridade.",s:"Tema do livro, p. 78 — texto do app",cic:"CIC §§ 954–957, 2683",x:"Santo Antônio de Sant'Ana Galvão,\nhomem de paz, de oração e de caridade com os pobres,\nrogai por nós e pelas nossas famílias.\n\nAlcançai-nos saúde do corpo e da alma,\nserenidade nas aflições\ne confiança total na providência de Deus. Amém."},
+{id:"santa-paulina",t:"Santa Paulina do Coração Agonizante de Jesus",c:"Santos",k:"pouco",w:"“Nunca, jamais desanimeis, embora venham ventos contrários.”",s:"Tema do livro, p. 78 — texto do app",cic:"CIC §§ 954–957, 2683",x:"Santa Paulina, que servistes a Deus nos pobres e doentes\ncom humildade e alegria,\nrogai por nós.\n\nEnsinai-nos a nunca desanimar,\na confiar na vontade de Deus\ne a fazer o bem sem esperar recompensa. Amém."},
+{id:"martires-cunhau",t:"Santos Mártires de Cunhaú e Uruaçu",c:"Santos",k:"pouco",w:"Deram a vida pela fé no Brasil de 1645.",s:"Tema do livro, p. 79 — texto do app",cic:"CIC §§ 954–957, 2473–2474",x:"Santos Mártires de Cunhaú e Uruaçu,\nque preferistes morrer a renegar a fé em Cristo,\nrogai por nós.\n\nAlcançai-nos coragem para testemunhar o Evangelho\nsem medo e sem violência,\ne fidelidade a Deus até o fim. Amém."},
+{id:"oracao-da-familia",t:"Oração da Família",c:"Família e vida",k:"conhecida",w:"“Jesus, Maria e José, minha família vossa é.”",s:"Tema do livro, p. 81 — texto do app",cic:"CIC §§ 2204–2206, 1655",x:"Jesus, Maria e José, minha família vossa é.\n\nGuardai a nossa casa, abençoai a nossa mesa,\nprotegei os que saem para o trabalho e para a escola\ne trazei todos de volta em paz.\n\nQue em nossa família haja fé, perdão, diálogo e alegria,\nhoje e sempre. Amém."},
+{id:"sagrada-familia",t:"Oração à Sagrada Família",c:"Família e vida",k:"conhecida",w:"Jesus, Maria e José: modelo de toda família cristã.",s:"Tema do livro, p. 83 — texto do app",cic:"CIC §§ 531–534, 2204–2206",x:"Ó Jesus, Maria e José,\nSagrada Família de Nazaré,\nolhai para a nossa família.\n\nEnsinai-nos a rezar juntos, a perdoar sempre,\na trabalhar com honestidade e a confiar em Deus.\nAfastai de nós a discórdia e o pecado\ne fazei da nossa casa uma pequena igreja doméstica. Amém."},
+{id:"esposos",t:"Oração dos Esposos",c:"Família e vida",k:"pouco",w:"Renovar o amor e a fidelidade do Matrimônio.",s:"Tema do livro, p. 84 — texto do app",cic:"CIC §§ 1601–1666",x:"Senhor, que unistes os nossos corações no sacramento do Matrimônio,\nrenovai cada dia o nosso amor.\n\nDai-nos paciência nas dificuldades, diálogo nas diferenças,\nfidelidade nas tentações e alegria na vida comum.\nAbençoai os nossos filhos e a nossa casa,\ne fazei do nosso casamento um sinal do vosso amor. Amém."},
+{id:"mulher-gravida",t:"Oração da Mulher Grávida",c:"Família e vida",k:"pouco",w:"Agradecer e proteger a vida que cresce no ventre.",s:"Tema do livro, p. 85 — texto do app",cic:"CIC §§ 2270–2275, 2378",x:"Senhor, eu vos agradeço pela vida que cresce em mim,\ndom precioso do vosso amor.\nGuardai o meu filho e a mim durante esta espera:\ndai-nos saúde, serenidade e um parto feliz.\n\nMaria, Mãe de Jesus, acompanhai-me como acompanhastes o vosso Filho,\ne ensinai-me a ser mãe com ternura e fé. Amém."},
+{id:"mae-pelos-filhos",t:"De uma Mãe pelos seus Filhos",c:"Família e vida",k:"conhecida",w:"Entregar os filhos à proteção de Deus e de Maria.",s:"Tema do livro, p. 86 — texto do app",cic:"CIC §§ 2221–2226, 971",x:"Senhor, eu vos entrego os meus filhos,\nque são vossos antes de serem meus.\nGuardai-os dos perigos do corpo e da alma,\niluminai as suas escolhas e conservai-os na fé.\n\nMaria, Mãe de Jesus, cobri-os com o vosso manto\ne ensinai-me a educá-los com amor, firmeza e exemplo. Amém."},
+{id:"filhos-pelos-pais",t:"Dos Filhos pelos Pais, Irmãos e Parentes",c:"Família e vida",k:"pouco",w:"Honrar pai e mãe, como manda o quarto mandamento.",s:"Tema do livro, p. 88 — texto do app",cic:"CIC §§ 2197–2257",x:"Senhor, eu vos agradeço pelos meus pais,\nque me deram a vida e me ensinaram a fé.\nAbençoai-os com saúde, paz e longa vida\ne recompensai todo o bem que fizeram por mim.\n\nAbençoai também os meus irmãos e parentes:\nque vivamos unidos no amor e no perdão. Amém."},
+{id:"namorados-noivos",t:"Dos Namorados e Noivos",c:"Família e vida",k:"pouco",w:"Namoro santo, em preparação para o Matrimônio.",s:"Tema do livro, p. 88 — texto do app",cic:"CIC §§ 2337–2345, 1632",x:"Senhor, abençoai o nosso namoro.\nDai-nos um amor puro, respeitoso e verdadeiro,\nque nos ajude a crescer na fé e na maturidade.\n\nGuardai-nos das tentações, ensinai-nos a dialogar\ne, se for da vossa vontade, conduzi-nos\nao sacramento do Matrimônio com alegria. Amém."},
+{id:"idosos",t:"Oração das Pessoas Idosas",c:"Família e vida",k:"pouco",w:"Gratidão pela vida e confiança na velhice (cf. Sl 71).",s:"Tema do livro, p. 90 — texto do app",cic:"CIC §§ 2218, 2276–2279",x:"Senhor, eu vos agradeço pelos anos que me destes,\npela família, pelos trabalhos e até pelas cruzes.\nAgora, na velhice, não me abandoneis:\ndai-me saúde, serenidade e boa companhia.\n\nQue eu continue testemunhando a fé aos mais jovens\ne, quando chegar a minha hora,\nrecebei-me na vossa casa para sempre. Amém."},
+{id:"enfermos",t:"Oração pelos Enfermos",c:"Família e vida",k:"conhecida",w:"Jesus, médico das almas e dos corpos, visita quem sofre.",s:"Tema do livro, p. 93 — texto do app",cic:"CIC §§ 1500–1513",x:"Senhor Jesus, que curastes os doentes e consolastes os aflitos,\nolhai para os enfermos, especialmente os que eu trago no coração.\n\nDai-lhes alívio nas dores, força na fraqueza,\nboa assistência de médicos e familiares\ne, se for da vossa vontade, a cura.\nQue nenhum sofra sozinho e sem esperança. Amém."},
+{id:"agonizantes",t:"Oração pelos Agonizantes",c:"Defuntos",k:"pouco",w:"Acompanhar com oração quem está partindo. São José, patrono da boa morte.",s:"Tema do livro, p. 94 — texto do app",cic:"CIC §§ 1014, 1030–1032",x:"Jesus misericordioso, acolhei os que estão agonizando.\nPerdoai-lhes os pecados, aliviai-lhes as dores\ne dai-lhes uma morte santa e serena.\n\nSão José, patrono da boa morte, assisti-os;\nMaria, Mãe de misericórdia, recebei-os\nem vossos braços e conduzi-os ao Céu. Amém."},
+{id:"noite-natal",t:"Oração para a Noite do Natal",c:"Família e vida",k:"conhecida",w:"Diante do presépio: o Verbo se fez carne e habitou entre nós.",s:"Tema do livro, p. 96 — texto do app",cic:"CIC §§ 525–526",x:"Menino Jesus, nascido na pobreza de Belém,\nnesta noite santa eu vos adoro e vos agradeço.\nVós viestes para nos salvar: entrai na minha casa\ne no meu coração, como entrastes na gruta.\n\nAbençoai a minha família, dai paz ao mundo\ne fazei-me humilde e simples como os pastores,\nque vos reconheceram e vos louvaram. Amém."},
+{id:"ano-novo",t:"Oração para o Ano Novo",c:"Família e vida",k:"conhecida",w:"Agradecer o ano que passou e entregar o que começa.",s:"Tema do livro, p. 98 — texto do app",cic:"CIC §§ 2697–2699, 1168–1171",x:"Senhor, eu vos agradeço pelo ano que termina:\npelas alegrias, pelas conquistas e até pelas dificuldades,\nque me ensinaram a confiar em vós.\nPerdoai as minhas faltas e as de quem me ofendeu.\n\nEntrego-vos o ano que começa:\nguardai a minha família, abençoai o meu trabalho,\ndai-me saúde, paz e fé firme,\npara viver cada dia na vossa graça. Amém."}
+);
+
+
+P.push(
+{id:"eu-confesso",t:"Eu Confesso (Confiteor)",c:"Missa e Eucaristia",k:"conhecida",w:"O ato penitencial do início da Missa.",s:"Missal Romano — fora do livro",cic:"CIC §§ 1450–1460",x:"Confesso a Deus todo-poderoso e a vós, irmãos e irmãs,\nque pequei muitas vezes por pensamentos e palavras,\natos e omissões, por minha culpa, minha tão grande culpa.\n\nE peço à Virgem Maria, aos anjos e santos\ne a vós, irmãos e irmãs,\nque rogueis por mim a Deus, nosso Senhor."},
+{id:"gloria-missa",t:"Glória a Deus nas Alturas (Missa)",c:"Missa e Eucaristia",k:"conhecida",w:"O hino de louvor dos domingos e festas.",s:"Missal Romano — fora do livro",cic:"CIC §§ 2639, 2589",x:"Glória a Deus nas alturas\ne paz na terra aos homens por ele amados.\nSenhor Deus, Rei dos céus, Deus Pai todo-poderoso,\nnós vos louvamos, nós vos bendizemos,\nnós vos adoramos, nós vos glorificamos,\nnós vos damos graças por vossa imensa glória.\n\nSenhor Jesus Cristo, Filho unigênito,\nSenhor Deus, Cordeiro de Deus, Filho de Deus Pai,\nvós que tirais o pecado do mundo, tende piedade de nós;\nvós que tirais o pecado do mundo, acolhei a nossa súplica;\nvós que estais à direita do Pai, tende piedade de nós.\n\nSó vós sois o Santo, só vós, o Senhor,\nsó vós, o Altíssimo, Jesus Cristo,\ncom o Espírito Santo, na glória de Deus Pai. Amém."},
+{id:"santo-missa",t:"Santo, Santo, Santo (Missa)",c:"Missa e Eucaristia",k:"conhecida",w:"Com os anjos, antes da consagração.",s:"Missal Romano (Is 6,3) — fora do livro",cic:"CIC §§ 1352, 2589",x:"Santo, Santo, Santo, Senhor, Deus do universo!\nO céu e a terra proclamam a vossa glória.\nHosana nas alturas!\n\nBendito o que vem em nome do Senhor!\nHosana nas alturas!"},
+{id:"cordeiro-deus",t:"Cordeiro de Deus (Missa)",c:"Missa e Eucaristia",k:"conhecida",w:"Antes da Comunhão: “Cordeiro de Deus, que tirais o pecado do mundo…”",s:"Missal Romano (Jo 1,29) — fora do livro",cic:"CIC §§ 1380, 608",x:"Cordeiro de Deus, que tirais o pecado do mundo,\ntende piedade de nós.\nCordeiro de Deus, que tirais o pecado do mundo,\ntende piedade de nós.\nCordeiro de Deus, que tirais o pecado do mundo,\ndai-nos a paz."},
+{id:"terco-misericordia",t:"Terço da Divina Misericórdia",c:"Essenciais",k:"conhecida",w:"Às 15h, a Hora da Misericórdia. Reze nas contas do Terço.",s:"Santa Faustina Kowalska — fora do livro",cic:"CIC §§ 1846–1848, 2678",x:"Pai Nosso… Ave Maria… Credo…\n\nNas contas grandes (do Pai Nosso):\nEterno Pai, eu vos ofereço o Corpo e o Sangue,\na Alma e a Divindade de vosso dilitíssimo Filho,\nNosso Senhor Jesus Cristo,\nem expiação dos nossos pecados e dos do mundo inteiro.\n\nNas contas pequenas (das Ave-Marias), 10 vezes:\nPela sua dolorosa Paixão,\ntende misericórdia de nós e do mundo inteiro.\n\nAo final, 3 vezes:\nDeus Santo, Deus Forte, Deus Imortal,\ntende piedade de nós e do mundo inteiro.\n\nJesus, eu confio em vós!"},
+{id:"fatima-anjos",t:"Oração do Anjo de Fátima",c:"Maria",k:"conhecida",w:"“Meu Deus, eu creio, adoro, espero e amo-vos…”",s:"Fátima, 1916 — fora do livro",cic:"CIC §§ 1812–1829",x:"Meu Deus, eu creio, adoro, espero e amo-vos.\nPeço-vos perdão para os que não creem,\nnão adoram, não esperam e não vos amam."},
+{id:"fatima-jesus",t:"Jaculatória de Fátima (Ó Meu Jesus)",c:"Maria",k:"conhecida",w:"Reza-se depois de cada dezena do Terço.",s:"Fátima, 1917 — fora do livro",cic:"CIC §§ 1030–1032, 2678",x:"Ó meu Jesus, perdoai-nos,\nlivrai-nos do fogo do inferno,\nlevai as almas todas para o céu,\nespecialmente as que mais precisarem."},
+{id:"medalha-milagrosa",t:"Nossa Senhora das Graças (Medalha Milagrosa)",c:"Maria",k:"conhecida",w:"“Ó Maria concebida sem pecado, rogai por nós…”",s:"Santa Catarina Labouré, 1830 — fora do livro",cic:"CIC §§ 490–493, 971",x:"Ó Maria concebida sem pecado,\nrogai por nós, que recorremos a vós.\n\nÓ Virgem das Graças, Mãe de Deus e nossa Mãe,\nconcedei-nos as graças de que precisamos\npara viver na fé e chegar ao Céu. Amém."},
+{id:"ns-carmo",t:"Nossa Senhora do Carmo",c:"Maria",k:"conhecida",w:"Mãe e Rainha do Carmelo, do escapulário.",s:"Tradição carmelita — fora do livro",cic:"CIC §§ 971, 2678",x:"Ó Virgem Maria, Mãe e Rainha do Carmelo,\nguardai-me sob o vosso manto e o vosso escapulário.\nLivrai-me dos perigos da alma e do corpo\ne conduzi-me, na hora da morte, à glória do Céu.\n\nNossa Senhora do Carmo, rogai por nós. Amém."},
+{id:"ave-estrela-mar",t:"Salve, Estrela do Mar (Ave Maris Stella)",c:"Maria",k:"pouco",w:"Hino antigo a Maria, estrela que guia no mar da vida.",s:"Hino tradicional (séc. VIII) — fora do livro",cic:"CIC §§ 971, 2678",x:"Salve, Estrela do mar, Mãe de Deus e sempre Virgem,\nfeliz porta do céu.\nRecebendo o “Ave” da boca de Gabriel,\nfirmai-nos na paz, mudando o nome de Eva.\n\nSoltai as cadeias dos culpados, dai luz aos cegos,\nafastai os nossos males, alcançai-nos todos os bens.\nMostrai que sois Mãe: por vós receba as nossas preces\nAquele que, nascendo por nós, quis ser vosso Filho.\n\nÓ Virgem singular, mansa entre todas,\nfazei-nos mansos e castos, livres de culpa.\nDai-nos vida pura, preparai um caminho seguro,\npara que, vendo Jesus, nos alegremos para sempre.\n\nGlória a Deus Pai, glória a Cristo, o Filho,\ne ao Espírito Santo, uma só honra aos Três. Amém."},
+{id:"maria-passa-frente",t:"Maria, Passa na Frente",c:"Maria",k:"conhecida",w:"Devoção popular brasileira: entregar a Maria o caminho.",s:"Devoção popular — texto do app",cic:"CIC §§ 971, 2679",x:"Maria, passa na frente da minha vida,\ndos meus problemas, da minha família e do meu trabalho.\nResolve o que eu não consigo resolver,\nabre as portas que estão fechadas\ne guarda-me de todo o mal.\n\nEu confio na vossa intercessão, ó Mãe.\nMaria, passa na frente! Amém."},
+{id:"totus-tuus",t:"Totus Tuus (Todo Teu, Maria)",c:"Maria",k:"pouco",w:"A consagração de São João Paulo II e de São Luís de Montfort.",s:"São Luís Maria de Montfort — fora do livro",cic:"CIC §§ 971, 2679",x:"Eu sou todo vosso, ó Maria,\ne tudo o que tenho vos pertence.\nAceitai-me por vosso filho e servo,\nguardai-me e defendei-me como coisa vossa.\n\nTotus tuus ego sum, Maria:\nsou todo teu, Maria. Amém."},
+{id:"sequencia-espirito",t:"Sequência de Pentecostes (Veni Sancte Spiritus)",c:"Espírito Santo",k:"pouco",w:"“Vinde, Espírito Santo, e enviai do céu um raio da vossa luz.”",s:"Sequência tradicional (séc. XIII) — fora do livro",cic:"CIC §§ 731–736",x:"Vinde, Espírito Santo, e enviai do céu\num raio da vossa luz.\nVinde, Pai dos pobres, vinde, doador dos dons,\nvinde, luz dos corações.\n\nConsolador perfeito, hóspede suave da alma,\ndoce refrigério: no trabalho, descanso;\nno calor, frescor; no pranto, consolação.\n\nÓ luz beatíssima, enchei o íntimo dos corações\ndos vossos fiéis. Sem o vosso auxílio,\nnada há no homem que seja inocente.\n\nLavai o que está sujo, regai o que está seco,\ncurai o que está ferido. Dobrai o que é rígido,\naquecei o que é frio, endireitai o que está torto.\n\nDai aos vossos fiéis, que em vós confiam,\nos vossos sete dons sagrados.\nDai o mérito da virtude, dai o fim da salvação,\ndai a alegria eterna. Amém."},
+{id:"oracao-jesus",t:"Oração de Jesus (do Coração)",c:"Essenciais",k:"pouco",w:"A oração repetida dos monges do Oriente, com a respiração.",s:"Tradição oriental antiga — fora do livro",cic:"CIC §§ 2666–2668",x:"Senhor Jesus Cristo, Filho de Deus,\ntende piedade de mim, pecador.\n\n(Repita devagar, muitas vezes, com atenção no coração.\nÉ a oração que os monges rezam sem cessar.)"},
+{id:"serenidade",t:"Oração da Serenidade",c:"Família e vida",k:"conhecida",w:"“Deus, concedei-me serenidade para aceitar o que não posso mudar…”",s:"Reinhold Niebuhr, séc. XX — fora do livro",cic:"CIC §§ 1808, 227",x:"Deus, concedei-me serenidade\npara aceitar as coisas que não posso mudar,\ncoragem para mudar as que posso\ne sabedoria para distinguir uma da outra. Amém."},
+{id:"santo-antonio",t:"Santo Antônio (coisas perdidas e causas)",c:"Santos",k:"conhecida",w:"Ao santo casamenteiro e das coisas perdidas.",s:"Tradição popular — texto do app",cic:"CIC §§ 954–957, 2683",x:"Glorioso Santo Antônio, que tivestes o Menino Jesus nos braços,\nrogai por mim nesta necessidade.\nVós que ajudais a encontrar o que se perdeu,\najudai-me a encontrar também a paz e a graça de Deus.\n\nAlcançai-me a graça que vos peço,\nse for para o bem da minha alma. Amém."},
+{id:"sao-judas",t:"São Judas Tadeu",c:"Santos",k:"conhecida",w:"Patrono das causas difíceis e desesperadas.",s:"Tradição popular — texto do app",cic:"CIC §§ 954–957, 2683",x:"Glorioso São Judas Tadeu, apóstolo fiel de Jesus,\npatrono das causas difíceis,\nintercedei por mim nesta aflição.\n\nAlcançai-me a graça de que preciso,\nfortalecei a minha fé e não permitais\nque eu perca a esperança. Amém."},
+{id:"santa-rita",t:"Santa Rita de Cássia",c:"Santos",k:"conhecida",w:"Advogada das causas impossíveis.",s:"Tradição popular — texto do app",cic:"CIC §§ 954–957, 2683",x:"Santa Rita, que sofrestes com paciência\ne perdoastes de coração,\nrogai por mim nesta causa que parece impossível.\n\nAlcançai-me a graça de Deus,\na paz na minha família\ne a força para carregar a minha cruz. Amém."},
+{id:"sao-jorge",t:"São Jorge",c:"Santos",k:"conhecida",w:"O santo guerreiro: proteção e coragem contra o mal.",s:"Tradição popular — texto do app",cic:"CIC §§ 954–957, 2683",x:"São Jorge, mártir de Cristo e valente guerreiro da fé,\ndefendei-me dos perigos e das ciladas do mal.\nDai-me coragem para lutar pelo bem,\nproteger a minha família\ne nunca renegar a minha fé. Amém."},
+{id:"santa-luzia",t:"Santa Luzia (protetora dos olhos)",c:"Santos",k:"conhecida",w:"Pedir a saúde dos olhos e a luz da fé.",s:"Tradição popular — texto do app",cic:"CIC §§ 954–957, 2683",x:"Santa Luzia, virgem e mártir,\nprotetora dos olhos,\nrogai por mim: guardai a minha vista\ne, mais ainda, a luz da fé no meu coração,\npara que eu veja sempre o caminho de Deus. Amém."},
+{id:"sao-cristovao",t:"São Cristóvão (antes de viajar)",c:"Santos",k:"conhecida",w:"Protetor dos motoristas e viajantes.",s:"Tradição popular — texto do app",cic:"CIC §§ 954–957, 2683",x:"São Cristóvão, que carregastes o Menino Jesus,\nguardai-me nesta viagem.\nProtegei-me dos acidentes e dos perigos da estrada,\ndai-me prudência ao dirigir\ne trazei-me de volta em paz para casa. Amém."},
+{id:"santa-cecilia",t:"Santa Cecília (padroeira dos músicos)",c:"Santos",k:"pouco",w:"Para quem serve a Deus com a música na liturgia.",s:"Tradição da Igreja — texto do app",cic:"CIC §§ 954–957, 1156–1158",x:"Santa Cecília, padroeira dos músicos,\nque cantastes a Deus mesmo no sofrimento,\nrogai por nós que servimos na música da Igreja.\n\nQue o nosso canto seja oração,\nque a nossa voz leve o povo a Deus\ne que nunca busquemos aplauso, mas só a glória do Senhor. Amém."},
+{id:"santo-expedito",t:"Santo Expedito (causas urgentes)",c:"Santos",k:"conhecida",w:"“Hoje!” — o santo das causas urgentes.",s:"Tradição popular — texto do app",cic:"CIC §§ 954–957, 2683",x:"Santo Expedito, mártir de Cristo,\nsocorrei-me nesta causa urgente.\nVós que não deixastes para amanhã a vossa conversão,\nalcançai-me a graça de que preciso hoje,\nse for da vontade de Deus. Amém."},
+{id:"santa-edwiges",t:"Santa Edwiges (dívidas e necessitados)",c:"Santos",k:"conhecida",w:"Protetora dos endividados e dos pobres.",s:"Tradição popular — texto do app",cic:"CIC §§ 954–957, 2443–2449",x:"Santa Edwiges, que socorrestes os pobres e endividados,\nrogai por mim nas minhas dificuldades financeiras.\n\nAlcançai-me trabalho, honestidade para pagar o que devo\ne um coração generoso para partilhar com quem precisa. Amém."},
+{id:"santa-monica",t:"Santa Mônica (pelos filhos afastados da fé)",c:"Santos",k:"pouco",w:"Rezou 30 anos pela conversão do filho, Santo Agostinho.",s:"Tradição da Igreja — texto do app",cic:"CIC §§ 954–957, 2221–2226",x:"Santa Mônica, mãe paciente e perseverante na oração,\nque com lágrimas alcançastes a conversão de Agostinho,\nrogai pelos nossos filhos e familiares afastados da fé.\n\nNão permitais que desanimemos de rezar por eles\ne alcançai-lhes a graça de voltar para Deus. Amém."},
+{id:"padre-pio",t:"São Padre Pio (Fica comigo, Senhor)",c:"Santos",k:"pouco",w:"“Fica comigo, Senhor, porque preciso da tua presença…”",s:"Atribuída a São Pio de Pietrelcina — fora do livro",cic:"CIC §§ 954–957, 2710",x:"Fica comigo, Senhor, porque preciso da tua presença\npara não te esquecer.\nSabes como facilmente te abandono.\n\nFica comigo, Senhor, porque sou fraco\ne preciso da tua força para não cair.\nFica comigo, Senhor, porque és a minha vida\ne sem ti não tenho fervor.\n\nFica comigo, Senhor, nesta vida de perigos:\npreciso de ti. Fica comigo, Jesus,\nnão me deixes sozinho. Amém."},
+{id:"salmo-23",t:"Salmo 23 — O Senhor é meu Pastor",c:"Essenciais",k:"conhecida",w:"O salmo mais rezado do mundo: confiança total em Deus.",s:"Sl 23 (22) — fora do livro",cic:"CIC §§ 2586, 2678",x:"O Senhor é o meu pastor, nada me faltará.\nEm verdes pastagens me faz repousar,\nconduz-me às águas tranquilas\ne restaura as minhas forças.\nGuia-me pelos caminhos retos, por amor do seu nome.\n\nAinda que eu caminhe pelo vale da sombra da morte,\nnão temerei mal algum, porque vós estais comigo:\no vosso bordão e o vosso cajado me consolam.\n\nPreparais uma mesa diante de mim,\nna presença dos meus adversários;\nungis a minha cabeça com óleo\ne o meu cálice transborda.\n\nA bondade e a misericórdia me seguirão\ntodos os dias da minha vida,\ne habitarei na casa do Senhor para sempre."},
+{id:"salmo-91",t:"Salmo 91 — Proteção de Deus",c:"Essenciais",k:"conhecida",w:"“Aquele que habita sob a proteção do Altíssimo…”",s:"Sl 91 (90) — fora do livro",cic:"CIC §§ 2586, 336",x:"Aquele que habita sob a proteção do Altíssimo\ne mora à sombra do Onipotente\ndiz ao Senhor: “Meu refúgio e minha fortaleza,\nmeu Deus, em quem confio.”\n\nEle te livrará do laço do caçador\ne da peste destruidora.\nCom as suas penas te cobrirá\ne sob as suas asas encontrarás refúgio.\n\nNão temerás o terror da noite,\nnem a flecha que voa de dia,\nnem a peste que anda nas trevas,\nnem a praga que devasta ao meio-dia.\n\nPorque aos seus anjos ele dará ordens a teu respeito,\npara te guardarem em todos os teus caminhos.\nEles te sustentarão nas mãos,\npara que não tropeces em pedra alguma."},
+{id:"antes-estudo",t:"Antes de Estudar (São Tomás de Aquino)",c:"Família e vida",k:"pouco",w:"“Criador inefável…” — pedir luz para a inteligência.",s:"São Tomás de Aquino — fora do livro",cic:"CIC §§ 1831, 2708",x:"Criador inefável, vós que, dos tesouros da vossa sabedoria,\nformastes três hierarquias de anjos\ne as dispusestes acima do céu empíreo,\ne distribuístes com tanta harmonia as partes do universo,\nvós, que sois a verdadeira fonte da luz e da sabedoria\ne o princípio supremo de todas as coisas,\ndignai-vos infundir sobre as trevas da minha inteligência\num raio da vossa claridade,\nafastando de mim a dupla treva em que nasci:\no pecado e a ignorância.\n\nVós que fazeis eloquentes as línguas das crianças,\ninstruí a minha língua e derramai nos meus lábios\na graça da vossa bênção.\nDai-me agudeza para entender, capacidade para reter,\nmétodo e facilidade para aprender,\nsutileza para interpretar e graça abundante para falar.\n\nDai-me acerto ao começar, direção ao progredir\ne perfeição ao concluir.\nVós que sois verdadeiro Deus e verdadeiro homem,\nque viveis e reinais pelos séculos dos séculos. Amém."},
+{id:"via-sacra",t:"Via-Sacra — As 14 Estações",c:"Fé e vida cristã",k:"conhecida",w:"Meditar a Paixão de Jesus, sobretudo na Quaresma e às sextas.",s:"Tradição da Igreja — fora do livro",cic:"CIC §§ 1674–1676, 2669",x:"Em cada estação reza-se:\n“Nós vos adoramos, ó Cristo, e vos bendizemos,\nporque pela vossa Santa Cruz remistes o mundo.”\n\n1. Jesus é condenado à morte\n2. Jesus carrega a Cruz\n3. Jesus cai pela primeira vez\n4. Jesus encontra sua Mãe\n5. Simão Cireneu ajuda Jesus a carregar a Cruz\n6. Verônica enxuga o rosto de Jesus\n7. Jesus cai pela segunda vez\n8. Jesus consola as mulheres de Jerusalém\n9. Jesus cai pela terceira vez\n10. Jesus é despojado de suas vestes\n11. Jesus é pregado na Cruz\n12. Jesus morre na Cruz\n13. Jesus é descido da Cruz\n14. Jesus é sepultado"},
+{id:"bencao-casa",t:"Bênção da Casa e da Família",c:"Família e vida",k:"conhecida",w:"Pedir a proteção de Deus sobre o lar.",s:"Tradição da Igreja — texto do app",cic:"CIC §§ 1667–1673, 2204–2206",x:"Senhor, abençoai esta casa e todos os que nela moram.\nGuardai as portas e as janelas, afastai todo o mal,\na doença, a discórdia e o perigo.\n\nQue aqui haja paz, saúde, trabalho e pão na mesa;\nque quem entrar encontre acolhimento\ne quem sair vá com a vossa bênção.\nJesus, Maria e José, guardai o nosso lar. Amém."},
+{id:"cura-libertacao",t:"Oração de Cura e Libertação",c:"Família e vida",k:"conhecida",w:"Pedir a Jesus cura das feridas e libertação do mal.",s:"Texto do app — fora do livro",cic:"CIC §§ 1500–1513, 2750",x:"Senhor Jesus, médico das almas e dos corpos,\neu vos entrego as minhas feridas, medos e pecados.\nCurai o meu coração, libertai-me de todo o mal,\nde todo o vício e de toda a opressão.\n\nRenuncio a Satanás, às suas obras e às suas seduções,\ne proclamo que Jesus Cristo é o meu Senhor e Salvador.\nEnchei-me do vosso Espírito Santo\ne guardai-me na vossa paz. Amém."}
+);
+
+const GUIDED={
+ manha:{title:"Oração da manhã guiada",steps:["sinal-cruz","oferecimento","pai-nosso","ave-maria","gloria","anjo-guarda"]},
+ noite:{title:"Oração da noite guiada",steps:["sinal-cruz","ato-contricao","nunc-dimittis","salve-rainha","anjo-guarda"]},
+ missa:{title:"Antes e depois da Missa",steps:["sinal-cruz","vinde-espirito","alma-cristo","gracas-louvores"]},
+ angelus:{title:"Angelus",steps:["angelus"]}
+};
+
+const BOOK=[
+["Principais orações do cristão",[["Sinal da Cruz",11,"ok"],["Persignar-se",11,"ok"],["Pai Nosso",12,"ok"],["Ave Maria",12,"ok"],["Glória",13,"ok"],["Profissão de fé (Símbolo dos Apóstolos)",13,"ok"],["Profissão de fé (Niceno-Constantinopolitano)",14,"ok"],["Oração ao Divino Espírito Santo",15,"ok"],["Invocação ao Espírito Santo",16,"ok"],["Atos de fé, esperança e caridade",16,"ok"],["Ato de contrição",17,"ok"],["Ato de arrependimento",18,"ok"],["Ato de oferecimento",19,"ok"]]],
+["Orações diárias",[["Oferecimento do dia",20,"ok"],["Oração da manhã",20,"ok"],["Oração da noite",21,"ok"],["Oração do anjo",22,"ok"],["Oração ao Anjo da Guarda",23,"ok"],["Antes das refeições",23,"ok"],["Depois das refeições",24,"ok"],["Algumas orações jaculatórias",25,"ok"]]],
+["Antes e depois da Missa",[["Oração de Santo Ambrósio (preparação)",26,"ok"],["São Tomás de Aquino (antes da Comunhão)",28,"ok"],["Atos breves antes da Comunhão",29,"ok"],["Atos breves depois da Comunhão",32,"ok"],["Oração a Jesus Crucificado",34,"ok"],["São Tomás de Aquino (depois da Missa)",34,"ok"]]],
+["Louvor e ladainha",[["Grande louvor à Santíssima Trindade (Te Deum)",36,"ok"],["Ladainha de todos os santos",39,"ok"]]],
+["Intenções da Igreja",[["Pela Igreja, pela pátria, pelo clero e pelo povo",42,"ok"],["Pelo Papa",43,"ok"],["Pelas missões",44,"ok"],["Pelas vocações sacerdotais, religiosas e laicais",45,"ok"],["Pelos leigos e leigas",46,"ok"],["Oração do dizimista",47,"ok"],["Pela unidade dos cristãos",48,"ok"],["A São Paulo pela Arquidiocese de São Paulo",49,"ok"]]],
+["Orações a Nossa Senhora",[["Consagração a Nossa Senhora",51,"ok"],["Consagração a Nossa Senhora Aparecida",52,"ok"],["Lembrai-vos",53,"ok"],["Saudação mariano-trinitária",54,"ok"],["Cântico de Maria (Magnificat)",54,"ok"],["Nossa Senhora do Trabalho",55,"ok"],["Dos desempregados a Nossa Senhora",56,"ok"],["Nossa Senhora do Ó",57,"ok"]]],
+["Santo Rosário",[["Mistérios gozosos",60,"ok"],["Mistérios dolorosos",62,"ok"],["Mistérios luminosos",64,"ok"],["Mistérios gloriosos",66,"ok"],["Agradecimento no final do Terço",68,"ok"],["Salve Rainha",68,"ok"],["Ladainha de Nossa Senhora",69,"ok"]]],
+["Antífonas marianas",[["Antífonas de Nossa Senhora do Ó",72,"ok"],["Ó Santa Mãe do Redentor",74,"ok"],["Salve Rainha do Céu",74,"ok"],["Rainha do Céu (Regina Caeli)",75,"ok"]]],
+["Santos do Brasil",[["São José de Anchieta",77,"ok"],["Santo Antônio de Sant'Ana Galvão",78,"ok"],["Santa Paulina",78,"ok"],["Santos Mártires de Cunhaú e Uruaçu",79,"ok"]]],
+["Orações pela família",[["Oração da família",81,"ok"],["Oração pela família",82,"ok"],["À Sagrada Família",83,"ok"],["A São José, pela família",84,"ok"],["Oração dos esposos",84,"ok"],["Da mulher grávida",85,"ok"],["De uma mãe pelos filhos",86,"ok"],["Dos filhos pelos pais, irmãos e parentes",88,"ok"],["Dos namorados e noivos",88,"ok"],["Das pessoas idosas",90,"ok"],["Consagração da família ao Sagrado Coração",91,"ok"]]],
+["Diversas intenções",[["Pelos enfermos",93,"ok"],["Pelos agonizantes",94,"ok"],["Pelos falecidos",95,"ok"],["Para a noite do Natal",96,"ok"],["Para o Ano Novo",98,"ok"]]],
+["Fé e Vida Cristã (2ª parte → Aprender)",[["Mandamentos da Lei de Deus",105,"form"],["Preceitos da Igreja",106,"form"],["Sacramentos da Igreja",106,"form"],["Dons do Divino Espírito Santo",107,"form"],["Frutos da ação do Espírito Santo",108,"form"],["Virtudes teologais",108,"form"],["Virtudes cardeais",109,"form"],["Condições para boa confissão",109,"form"],["Condições para pecado grave (mortal)",110,"form"],["Pecados capitais",110,"form"],["Pecados contra o Espírito Santo",111,"form"],["Pecados que bradam aos céus",111,"form"],["Últimas realidades",112,"form"],["Bem-aventuranças evangélicas",113,"form"],["Bem-aventuranças do lar cristão",114,"form"],["Obras de misericórdia corporais",116,"form"],["Obras de misericórdia espirituais",117,"form"]]]
+];
+function renderBook(){
+  const labels={ok:"já no aplicativo",trad:"texto tradicional",prop:"texto próprio",form:"seção Aprender"};
+  let counts={ok:0,trad:0,prop:0,form:0},total=0;
+  $("#bookList").innerHTML=BOOK.map(([g,items])=>{
+    items.forEach(i=>{counts[i[2]]++;total++});
+    return `<div class="bookgroup"><h3>${g}</h3>`+items.map(([t,pg,st])=>`<div class="bookitem"><span>${t}</span><span class="pg">p. ${pg}</span><span class="st ${st}">${labels[st]}</span></div>`).join("")+"</div>";
+  }).join("");
+  $("#bookTotal").textContent=total;
+  $("#bookSummary").innerHTML=
+    `<div class="moment"><span class="ico">✅</span><b>${counts.ok} já estão</b><small>no aplicativo</small></div>
+     <div class="moment"><span class="ico">📜</span><b>${counts.trad} tradicionais</b><small>entram na v1</small></div>
+     <div class="moment"><span class="ico">✍️</span><b>${counts.prop} texto próprio</b><small>mesmo tema, palavras nossas</small></div>
+     <div class="moment"><span class="ico">🎓</span><b>${counts.form} Aprender</b><small>ligado ao Catecismo</small></div>`;
+}
+
+const $=s=>document.querySelector(s);
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+let cat="Todas", query="";
+let favs=new Set(JSON.parse(localStorage.getItem("ovc-favs")||"[]"));
+let theme=localStorage.getItem("ovc-theme")||"livro";
+let font=localStorage.getItem("ovc-font")||"19";
+
+function easterSunday(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),hh=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-hh-k)%7,m=Math.floor((a+11*hh+22*l)/451),mo=Math.floor((hh+l-7*m+114)/31),da=((hh+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function liturgyOf(date){
+  const y=date.getFullYear(),d=new Date(y,date.getMonth(),date.getDate());
+  const easter=easterSunday(y),ash=addDays(easter,-46),pentecost=addDays(easter,49);
+  const christmas=new Date(y,11,25);
+  let advent=new Date(y,11,25);while(advent.getDay()!==0)advent=addDays(advent,-1);advent=addDays(advent,-21);
+  const baptism=(()=>{let x=new Date(y,0,6);while(x.getDay()!==0)x=addDays(x,1);return x})();
+  const gaudete=addDays(advent,14),laetare=addDays(easter,-21);
+  const same=(a,b)=>a.getTime()===b.getTime();
+  if(same(d,gaudete))return{color:"rosa",name:"Advento · Domingo Gaudete",label:"rosa"};
+  if(same(d,laetare))return{color:"rosa",name:"Quaresma · Domingo Laetare",label:"rosa"};
+  if(same(d,addDays(easter,-2)))return{color:"vermelho",name:"Sexta-feira da Paixão",label:"vermelha"};
+  if(same(d,pentecost))return{color:"vermelho",name:"Pentecostes",label:"vermelha"};
+  if(d>=advent&&d<christmas)return{color:"roxo",name:"Tempo do Advento",label:"roxa"};
+  if(d>=christmas||d<=baptism)return{color:"branco",name:"Tempo do Natal",label:"branca"};
+  if(d>=ash&&d<addDays(easter,-3))return{color:"roxo",name:"Tempo da Quaresma",label:"roxa"};
+  if(d>=addDays(easter,-3)&&d<=pentecost)return{color:"branco",name:d<easter?"Tríduo Pascal":"Tempo Pascal",label:"branca"};
+  return{color:"verde",name:"Tempo Comum",label:"verde"};
+}
+let litPref=localStorage.getItem("ovc-lit")||"auto";
+let fontType=localStorage.getItem("ovc-ft")||"serif";
+let wakePref=localStorage.getItem("ovc-wake")||"on";
+let wakeLock=null;
+async function applyWake(){
+  try{
+    if(wakePref==="on"&&$("#sheet").classList.contains("open")&&"wakeLock" in navigator){wakeLock=await navigator.wakeLock.request("screen")}
+    else if(wakeLock){await wakeLock.release();wakeLock=null}
+  }catch(e){}
+}
+function applyLiturgy(){
+  const lit=liturgyOf(new Date());
+  const color=litPref==="auto"?lit.color:litPref;
+  document.documentElement.dataset.liturgy=color;
+  const names={verde:"verde",roxo:"roxa",branco:"branca",vermelho:"vermelha",rosa:"rosa"};
+  $("#litLabel").textContent=lit.name+" · cor "+names[color]+(litPref==="auto"?"":" (fixa nos Ajustes)");
+  $("#litDot").style.background={verde:"#2e9e57",roxo:"#8a5fc0",branco:"#ffffff",vermelho:"#d64550",rosa:"#e79ab2"}[color];
+  document.querySelectorAll("#litSeg button").forEach(b=>b.classList.toggle("active",b.dataset.lit===litPref));
+}
+
+function applyPrefs(){
+  document.documentElement.dataset.theme=theme;
+  document.documentElement.style.setProperty("--reader",font+"px");
+  document.querySelectorAll("#themeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.theme===theme));
+  document.querySelectorAll("#fontSeg button").forEach(b=>b.classList.toggle("active",b.dataset.font===font));
+  localStorage.setItem("ovc-theme",theme);localStorage.setItem("ovc-font",font);
+  document.documentElement.style.setProperty("--reader-font",fontType==="serif"?'Georgia,"Times New Roman",serif':"system-ui,sans-serif");
+  document.querySelectorAll("#fontTypeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.ft===fontType));
+  document.querySelectorAll("#wakeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.wake===wakePref));
+  localStorage.setItem("ovc-ft",fontType);localStorage.setItem("ovc-wake",wakePref);localStorage.setItem("ovc-lit",litPref);
+  applyLiturgy();
+}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function cardHTML(p){
+  const fav=favs.has(p.id);
+  return `<article class="card" data-open="${p.id}" tabindex="0" role="button" aria-label="Abrir ${p.t}">
+    <button class="fav ${fav?"on":""}" data-fav="${p.id}" aria-label="Favoritar">${fav?"★":"☆"}</button>
+    <div class="cat">${p.c}</div><h3>${p.t}</h3><p>${p.w}</p>
+    <div class="badges"><span class="badge ${p.k==="pouco"?"gold":""}">${p.k==="pouco"?"Tradicional · pouco conhecida":"Muito conhecida"}</span><span class="badge">${p.cic}</span></div>
+  </article>`;
+}
+function render(){
+  const list=P.filter(p=>(cat==="Todas"||p.c===cat||(cat==="Pouco conhecidas"&&p.k==="pouco"))&&(!query||norm(p.t+" "+p.c+" "+p.w+" "+p.x).includes(norm(query))));
+  $("#grid").innerHTML=list.map(cardHTML).join("");
+  $("#empty").classList.toggle("hidden",list.length>0);
+  $("#countLabel").textContent=list.length+" de "+P.length+" orações";
+  const favList=P.filter(p=>favs.has(p.id));
+  $("#favGrid").innerHTML=favList.map(cardHTML).join("");
+  $("#favEmpty").classList.toggle("hidden",favList.length>0);
+  bindCards();
+}
+function bindCards(){
+  document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(b.dataset.fav)});
+  document.querySelectorAll("[data-open]").forEach(c=>{
+    c.onclick=()=>openPrayer(c.dataset.open);
+    c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPrayer(c.dataset.open)}};
+  });
+}
+function toggleFav(id){
+  if(favs.has(id)){favs.delete(id);toast("Removida das favoritas")}else{favs.add(id);toast("Guardada nas favoritas ★")}
+  localStorage.setItem("ovc-favs",JSON.stringify([...favs]));render();
+}
+function openSheet(html){$("#sheetBox").innerHTML='<div class="grab"></div>'+html;$("#sheet").classList.add("open");$("#sheetBox").scrollTop=0;applyWake()}
+function closeSheet(){$("#sheet").classList.remove("open");applyWake()}
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+function prayerHTML(p,extra=""){
+  const fav=favs.has(p.id);
+  return `<div class="reader-cat">${p.c} · ${p.k==="pouco"?"tradicional pouco conhecida":"muito conhecida"}</div>
+  <h2>${p.t}</h2><p class="when">${p.w}</p>${extra}
+  <div class="prayer-text">${p.x}</div>
+  <div class="refbox"><b>Para entender melhor</b>Fonte: ${p.s}.<br>Referência: ${p.cic} — aprofunde no <a href="https://ederdandan.github.io/conversando-com-catecismo/" target="_blank" rel="noopener" style="color:var(--green2);font-weight:700">Conversando com o Catecismo</a>.</div>
+  <div class="reader-actions">
+    <button class="btn plain" id="rFav">${fav?"★ Favorita":"☆ Favoritar"}</button>
+    <button class="btn plain" id="rCopy">Copiar</button>
+    <button class="btn plain" id="rShare">Compartilhar</button>
+    <button class="btn" id="rClose">Amém · fechar</button>
+  </div>`;
+}
+function bindReader(p){
+  $("#rClose").onclick=closeSheet;
+  $("#rFav").onclick=()=>{toggleFav(p.id);openPrayer(p.id)};
+  $("#rCopy").onclick=async()=>{try{await navigator.clipboard.writeText(p.t+"\n\n"+p.x);toast("Oração copiada")}catch(e){toast("Não consegui copiar neste aparelho")}};
+  $("#rShare").onclick=async()=>{const data={title:p.t,text:p.t+"\n\n"+p.x};if(navigator.share){try{await navigator.share(data)}catch(e){}}else{try{await navigator.clipboard.writeText(data.text);toast("Copiada para compartilhar")}catch(e){toast("Compartilhar não disponível aqui")}}};
+}
+let recents=JSON.parse(localStorage.getItem("ovc-recents")||"[]");
+function renderRecents(){
+  const list=recents.map(id=>P.find(p=>p.id===id)).filter(Boolean).slice(0,4);
+  $("#recentWrap").classList.toggle("hidden",list.length===0);
+  $("#recentGrid").innerHTML=list.map(cardHTML).join("");bindCards();
+}
+function openPrayer(id){const p=P.find(x=>x.id===id);if(!p)return;
+  recents=[id,...recents.filter(x=>x!==id)].slice(0,8);localStorage.setItem("ovc-recents",JSON.stringify(recents));renderRecents();
+  openSheet(prayerHTML(p));bindReader(p)}
+function guided(key){
+  const g=GUIDED[key];let i=0;
+  function step(){
+    const p=P.find(x=>x.id===g.steps[i]);
+    const pct=Math.round(((i+1)/g.steps.length)*100);
+    openSheet(`<div class="reader-cat">${g.title} · passo ${i+1} de ${g.steps.length}</div>
+      <div class="progress"><i style="width:${pct}%"></i></div>
+      <h2>${p.t}</h2><p class="when">${p.w}</p>
+      <div class="prayer-text">${p.x}</div>
+      <div class="reader-actions">
+        ${i>0?'<button class="btn plain" id="gPrev">← Anterior</button>':""}
+        <button class="btn" id="gNext">${i<g.steps.length-1?"Rezei · próxima →":"Amém · terminar"}</button>
+        <button class="btn plain" id="gClose">Sair</button>
+      </div>`);
+    if(i>0)$("#gPrev").onclick=()=>{i--;step()};
+    $("#gNext").onclick=()=>{if(i<g.steps.length-1){i++;step()}else{closeSheet();toast("Oração concluída. Deus te abençoe 🙏")}};
+    $("#gClose").onclick=closeSheet;
+  }
+  step();
+}
+
+const MISTERIOS={
+ gozosos:["A Anunciação do Anjo a Maria","A Visitação de Maria a Santa Isabel","O Nascimento de Jesus em Belém","A Apresentação de Jesus no Templo","A Perda e o Encontro de Jesus no Templo"],
+ luminosos:["O Batismo de Jesus no Jordão","As Bodas de Caná","O Anúncio do Reino de Deus","A Transfiguração de Jesus","A Instituição da Eucaristia"],
+ dolorosos:["A Agonia de Jesus no Horto","A Flagelação de Jesus","A Coroação de Espinhos","Jesus carrega a Cruz","A Crucificação e Morte de Jesus"],
+ gloriosos:["A Ressurreição de Jesus","A Ascensão de Jesus ao Céu","A Vinda do Espírito Santo","A Assunção de Maria ao Céu","A Coroação de Maria como Rainha"]
+};
+function tercoGuiado(){
+  const dia=new Date().getDay();
+  const nome=[ "gloriosos","gozosos","dolorosos","gloriosos","luminosos","dolorosos","gozosos"][dia];
+  const lista=MISTERIOS[nome];let dezena=0,conta=0;
+  function intro(){
+    openSheet(`<div class="reader-cat">Terço guiado · mistérios ${nome}</div>
+    <h2>Vamos rezar o Terço</h2>
+    <p class="when">Hoje, ${new Date().toLocaleDateString("pt-BR",{weekday:"long"})}, contemplamos os mistérios <b>${nome}</b>. Comece com o Sinal da Cruz, o Credo, um Pai Nosso, três Ave-Marias e um Glória — toque em cada oração se quiser o texto.</p>
+    <div class="reader-actions">
+      <button class="btn plain" data-t="credo">Credo</button>
+      <button class="btn plain" data-t="pai-nosso">Pai Nosso</button>
+      <button class="btn plain" data-t="ave-maria">Ave Maria</button>
+      <button class="btn" id="tStart">Começar as dezenas →</button>
+      <button class="btn plain" id="tClose">Sair</button>
+    </div>`);
+    document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>openPrayer(b.dataset.t));
+    $("#tStart").onclick=()=>{dezena=0;conta=0;step()};
+    $("#tClose").onclick=closeSheet;
+  }
+  function step(){
+    const beads=Array.from({length:10},(_,i)=>`<span class="bead ${i<conta?"done":""}"></span>`).join("");
+    openSheet(`<div class="reader-cat">Mistérios ${nome} · ${dezena+1}ª dezena</div>
+    <div class="progress"><i style="width:${Math.round(((dezena*10+conta)/50)*100)}%"></i></div>
+    <h2>${lista[dezena]}</h2>
+    <p class="when">Reze um Pai Nosso e depois dez Ave-Marias. Toque no botão a cada Ave Maria rezada.</p>
+    <div class="beads">${beads}</div>
+    <div class="bigcount">${conta}<span style="font-size:26px;color:var(--muted)">/10</span></div>
+    <div class="reader-actions" style="justify-content:center">
+      <button class="btn" id="tBead" style="font-size:17px;padding:14px 26px">Ave Maria ✓</button>
+      ${conta>0?'<button class="btn plain" id="tUndo">Desfazer</button>':""}
+      <button class="btn plain" id="tClose">Sair</button>
+    </div>`);
+    $("#tBead").onclick=()=>{
+      conta++;
+      if(navigator.vibrate)navigator.vibrate(15);
+      if(conta>=10){
+        if(dezena<4){dezena++;conta=0;toast("Glória ao Pai… Ó meu Jesus, perdoai-nos 🙏");step()}
+        else{fim()}
+      }else step();
+    };
+    const u=$("#tUndo");if(u)u.onclick=()=>{conta--;step()};
+    $("#tClose").onclick=closeSheet;
+  }
+  function fim(){
+    const p=P.find(x=>x.id==="salve-rainha");
+    openSheet(`<div class="reader-cat">Terço guiado · concluído</div>
+    <h2>Salve Rainha</h2><p class="when">Para terminar, reze a Salve Rainha e a ladainha, se quiser.</p>
+    <div class="prayer-text">${p.x}</div>
+    <div class="reader-actions">
+      <button class="btn plain" id="tLad">Ladainha de Nossa Senhora</button>
+      <button class="btn" id="tEnd">Amém · terminar</button>
+    </div>`);
+    $("#tLad").onclick=()=>openPrayer("ladainha-ns");
+    $("#tEnd").onclick=()=>{closeSheet();toast("Terço concluído. Nossa Senhora te guarde 🙏")};
+  }
+  intro();
+}
+
+function heroByHour(){
+  const h=new Date().getHours();let id,title,text,guidedKey;
+  if(h<11){id="oferecimento";title="Comece o dia com Deus";text="Ofereça a Deus as orações, obras, alegrias e sofrimentos de hoje.";guidedKey="manha"}
+  else if(h<15){id="angelus";title="Hora do Angelus";text="No meio do dia, pare um instante: “E o Verbo se fez carne.”";guidedKey="angelus"}
+  else if(h<19){id="magnificat";title="Tarde de louvor com Maria";text="“A minha alma engrandece o Senhor.” Reze o Magnificat.";guidedKey="missa"}
+  else{id="nunc-dimittis";title="Antes de descansar";text="Exame de consciência, perdão e entrega da noite a Deus.";guidedKey="noite"}
+  $("#todayLabel").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  $("#heroTitle").textContent=title;$("#heroText").textContent=text;
+  $("#heroPray").onclick=()=>openPrayer(id);
+  const g=$("#heroGuided");
+  g.textContent=guidedKey==="manha"?"Oração da manhã guiada":guidedKey==="noite"?"Oração da noite guiada":guidedKey==="angelus"?"Rezar o Angelus":"Antes e depois da Missa";
+  g.onclick=()=>guided(guidedKey);
+}
+$("#chips").innerHTML=CATS.map(c=>`<button class="chip ${c===cat?"active":""}" data-cat="${c}">${c}</button>`).join("");
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("#search").addEventListener("input",e=>{query=e.target.value.trim();render()});
+document.querySelectorAll("[data-moment]").forEach(b=>b.onclick=()=>guided(b.dataset.moment));
+document.querySelectorAll("nav.bottom button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav.bottom button").forEach(x=>x.classList.toggle("active",x===b));
+  ["home","favs","livro","settings"].forEach(v=>$("#view-"+v).classList.toggle("hidden",v!==b.dataset.view));
+  window.scrollTo({top:0});
+});
+document.querySelectorAll("#themeSeg button").forEach(b=>b.onclick=()=>{theme=b.dataset.theme;applyPrefs();toast("Tema aplicado")});
+document.querySelectorAll("#fontSeg button").forEach(b=>b.onclick=()=>{font=b.dataset.font;applyPrefs();toast("Letra da oração ajustada")});
+$("#aboutText").textContent="Orações Católicas v1.0.0 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
+document.querySelectorAll("#litSeg button").forEach(b=>b.onclick=()=>{litPref=b.dataset.lit;applyPrefs();toast("Cor litúrgica: "+b.textContent)});
+document.querySelectorAll("#fontTypeSeg button").forEach(b=>b.onclick=()=>{fontType=b.dataset.ft;applyPrefs();toast("Tipo de letra aplicado")});
+document.querySelectorAll("#wakeSeg button").forEach(b=>b.onclick=()=>{wakePref=b.dataset.wake;applyPrefs();applyWake();toast(wakePref==="on"?"Tela acesa ao rezar":"Tela acesa desligada")});
+$("#momentTerco").onclick=tercoGuiado;
+$("#angelusTest").onclick=async()=>{
+  if(!("Notification" in window)){toast("Este aparelho não suporta avisos aqui");return}
+  const perm=await Notification.requestPermission();
+  if(perm==="granted"){new Notification("Angelus 🔔",{body:"O Anjo do Senhor anunciou a Maria. Toque para rezar."});toast("Aviso de teste enviado")}
+  else toast("Permissão de aviso não concedida");
+};
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});
+$("#installBtn").onclick=async()=>{
+  if(deferredInstall){deferredInstall.prompt();const r=await deferredInstall.userChoice;toast(r.outcome==="accepted"?"Instalando… Deus te abençoe 🙏":"Instalação cancelada");deferredInstall=null}
+  else toast("No menu do navegador, toque em “Instalar aplicativo” ou “Adicionar à tela inicial”");
+};
+$("#updateBtn").onclick=async()=>{
+  try{const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)));
+  const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(r=>r.unregister()));}catch(e){}
+  location.reload();
+};
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+applyPrefs();heroByHour();render();renderBook();renderRecents();
+</script>
+</body>
+</html>
