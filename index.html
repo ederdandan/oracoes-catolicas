@@ -150,7 +150,7 @@
       <h1>Orações Católicas</h1>
       <p>Para rezar em casa, na igreja e no caminho</p>
     </div>
-    <span class="version">v1.2.0</span>
+    <span class="version">v1.2.1</span>
   </div>
 </header>
 
@@ -262,7 +262,7 @@
     <div class="settings-row">
       <div><b>Lembrete do Angelus</b><small>aviso no aparelho mesmo com o app fechado (no Tempo Pascal vira Regina Caeli)</small></div>
       <div class="seg" id="angelusSeg">
-        <button data-angelus="on">Ligado</button><button data-angelus="off">Desligado</button><button id="angelusTest">Testar</button>
+        <button data-angelus="on">Ligado</button><button data-angelus="off">Desligado</button><button id="angelusTest">🔔 Testar notificação agora</button>
       </div>
     </div>
     <div class="settings-row"><div><b>Angelus da manhã</b><small>horário padrão 06:00 — troque se quiser</small></div>
@@ -735,7 +735,7 @@ document.querySelectorAll("nav.bottom button").forEach(b=>b.onclick=()=>{
 $("#themeSelect").onchange=e=>{theme=e.target.value;applyPrefs();toast("Tema aplicado")};
 $("#fontRange").addEventListener("input",e=>{font=e.target.value;applyPrefs()});
 $("#fontRange").addEventListener("change",()=>toast("Letra da oração em "+font+"px"));
-$("#aboutText").textContent="Orações Católicas v1.2.0 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
+$("#aboutText").textContent="Orações Católicas v1.2.1 — "+P.length+" orações e temas de formação, cor do tempo litúrgico, Terço guiado, recentes, favoritas, temas e letra ajustável. Instale no aparelho para usar offline.";
 $("#litSelect").onchange=e=>{litPref=e.target.value;applyPrefs();toast("Cor litúrgica aplicada")};
 $("#fontTypeSelect").onchange=e=>{fontType=e.target.value;applyPrefs();toast("Tipo de letra aplicado")};
 document.querySelectorAll("#wakeSeg button").forEach(b=>b.onclick=()=>{wakePref=b.dataset.wake;applyPrefs();applyWake();toast(wakePref==="on"?"Tela acesa ao rezar":"Tela acesa desligada")});
